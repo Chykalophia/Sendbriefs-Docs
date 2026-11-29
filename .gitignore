@@ -46,3 +46,4 @@ playwright/.cache/
 # sandbox-leftover sentinel files (created during initial setup; harmless)
 .test
 .test-write
+.vercel
