@@ -7,7 +7,7 @@ sidebar:
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Two add-ons live in <strong>Settings → Billing → Add-ons</strong>. <strong>White-label</strong> removes "Sent via SendBriefs" branding from emails and the portal. <strong>Custom domain</strong> serves the recipient portal from your own subdomain (e.g., <code>briefs.youragency.com</code>). Both are à la carte on paid plans, and bundled with Enterprise.
+Two add-ons live in <strong>Settings → Billing → Add-ons</strong>. <strong>White-label</strong> removes "Sent via SendBriefs" branding from emails and the portal. <strong>Custom domain</strong> serves the recipient portal from your own subdomain (e.g., <code>briefs.youragency.com</code>). White-label is included on Agency, Agency Pro and Enterprise and costs $19 a month on Studio. Custom domain is included on Agency Pro and Enterprise and costs $29 a month on Studio and Agency.
 </aside>
 
 ## What add-ons are
@@ -55,11 +55,15 @@ White-label is the right add-on for agencies that want to fully white-label the 
 
 ## Pricing and bundling
 
-- **Enterprise tier:** both add-ons are bundled — no extra charge.
-- **Paid plans below Enterprise:** both are à la carte. Pricing visible in Settings → Billing → Add-ons (subject to the same Founders Circle preview pricing caveats as plans themselves).
-- **Trial / free tier:** add-ons are not purchasable on these tiers — upgrade to a paid plan first.
+| | **Studio** | **Agency** | **Agency Pro** | **Enterprise** |
+|---|---|---|---|---|
+| White-label | $19 a month | Included | Included | Included |
+| Custom domain | $29 a month | $29 a month | Included | Included |
 
-When you upgrade to Enterprise, any à la carte add-ons you previously bought become bundled (and you stop paying separately for them).
+- **The 14-day trial** includes White-label, so you see your briefs as Agency customers do. Custom domain isn't available on the trial.
+- **An included add-on can't be bought again**: Settings → Billing shows it as *Included with your plan*.
+
+If you bought an add-on and then move to a plan that includes it, cancel the add-on in the Stripe Customer Portal so you stop paying for it separately.
 
 ## How to purchase
 
@@ -93,7 +97,8 @@ Briefs already sent are **frozen** with the branding state at the moment they sh
 
 - **Custom domain requires DNS access.** If you don't control DNS for the subdomain, you can't set this up. Plan around your IT team's lead time.
 - **Removing an add-on doesn't auto-revoke for in-flight briefs.** Cancelling Custom domain mid-cycle keeps it active until cycle end. Briefs in `draft` or `pending_approval` will still send with the custom domain until then.
-- **Plan downgrades don't auto-cancel add-ons.** If you downgrade from a tier where add-ons were bundled to one where they're à la carte, you'll start being charged for them separately. Cancel them in the Customer Portal if you don't want that.
+- **Moving to a plan that doesn't include an add-on removes it.** Going from Agency to Studio drops White-label until you buy the add-on; going from Agency Pro to Agency drops Custom domain the same way.
+- **Upgrades don't auto-cancel add-ons you bought.** If you bought White-label on Studio and move to Agency, cancel the add-on in the Customer Portal; Agency already includes it.
 - **White-label is workspace-wide.** You can't toggle it on for one client and off for another. For that pattern, run different agency brands in separate workspaces.
 
 ## See also
