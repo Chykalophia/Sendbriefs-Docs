@@ -23,11 +23,12 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 ## Roles
 
-| Role        | Can                                                                                                                                                                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Owner**   | Everything, including billing, workspace settings and deleting the workspace.                                                                                                                                                                                                                    |
-| **Manager** | Manage clients, contacts, templates and team members; approve, send and resend briefs.                                                                                                                                                                                                           |
-| **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add or edit contacts. By default a member can't submit, approve or send; turn those on per member with [brief permissions](#brief-permissions). A member can always withdraw a brief from review back to draft. |
+| Role        | Can                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**   | Everything, including billing, workspace settings and deleting the workspace.                                                                                                                                                                                                                                                                                       |
+| **Manager** | Manage clients, contacts, templates and team members; approve, send and resend briefs.                                                                                                                                                                                                                                                                              |
+| **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add or edit contacts. By default a member can't submit, approve or send; turn those on per member with [brief permissions](#brief-permissions). A member can always withdraw a brief from review back to draft.                                                                    |
+| **Client**  | Sign in and read everything about the clients chosen for them: their briefs in every state, drafts included, your team's comments, reviews and approvals on those briefs, contacts, schedules and send history. Can't edit anything, see other clients, or see the team. Added by invitation only. See [What a Client login can see](#what-a-client-login-can-see). |
 
 Change someone's role with the picker on their row. **Remove** takes them out of the workspace.
 
@@ -43,10 +44,10 @@ Tabs show **Active**, **Suspended** or **All** members, and the chips filter by 
   alt="The Invite New Member form with Email Address and Role fields and a Send Invitation button."
 />
 
-| Button            | What happens                                                                                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Invite member** | Enter an email and role. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**. |
-| **Add member**    | Enter a name, email and role to create the account now. If they don't have a SendBriefs account yet, they're emailed a link to set their password.                             |
+| Button            | What happens                                                                                                                                                                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Invite member** | Enter an email and a role: **Member**, **Manager** or **Client**. For a Client, tick the clients they can see. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**. |
+| **Add member**    | Enter a name, email and role (**Member** or **Manager**) to create the account now. If they don't have a SendBriefs account yet, they're emailed a link to set their password.                                                                                       |
 
 If your plan has no free seats, you're offered **Upgrade plan**.
 
@@ -63,6 +64,25 @@ Click a member to see their briefs and sections from the last 90 days, and when 
 ### Access
 
 **Suspend access** ends their access to this workspace without deleting anything they wrote. Restore it from the same place.
+
+### What a Client login can see
+
+A Client login reads, for each client chosen for them:
+
+- every brief, in any state, including drafts and briefs still in review;
+- the comments, reviews and approvals your team leaves on those briefs;
+- the client's contacts, schedules and brief settings;
+- the send history of those briefs and their activity log, plus opens and clicks when [engagement tracking](/settings/email-sending/#engagement-tracking) is on.
+
+They can't edit, comment, approve or send, and they can't see other clients, the team page, or workspace settings.
+
+:::caution
+Internal comments on a client's briefs are visible to that client's Client logins. Don't invite a Client login for a client whose briefs carry notes you wouldn't show them.
+:::
+
+### Client access
+
+On a Client login's page, owners and managers see **Client access**: the clients this person can read briefs for. Tick or untick clients and click **Save client access**. A client left unticked is no longer visible to them.
 
 ### Brief permissions
 
