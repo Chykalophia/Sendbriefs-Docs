@@ -38,7 +38,7 @@ Open **Team** in the sidebar and click **Invite member**. Enter their email, pic
 | **Owner**   | Everything, including billing and deleting the workspace. Not offered when inviting: an owner makes someone an owner by changing an existing member's role.    |
 | **Manager** | Manage clients, contacts, templates, settings and team members; approve and send briefs. Can't manage billing, change roles or delete the workspace.           |
 | **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add contacts. Approving and sending are off unless you turn them on for them. |
-| **Client**  | Read the briefs of the clients you choose.                                                                                                                     |
+| **Client**  | Read the briefs of the clients you choose, drafts included, and your team's comments on them. Can't edit anything.                                             |
 
 Teammates add their part to a brief with [Add an update](/flows/add-an-update/). Sections can't be assigned to people, and SendBriefs doesn't remind anyone about a deadline: tell your team what you need from them, and check **Due briefs** for what's due soon or overdue.
 
@@ -109,7 +109,7 @@ If your team handles client data, requiring multi-factor authentication is table
 
 ### Brand each client
 
-Each client can have its own logo (in the client's **Settings → General**) and its own colours, brand mark, typography and email From name (in **Settings → Branding**). Anything left blank uses your workspace branding from **Settings → Logo and colors**.
+Each client can have its own logo (in the client's **Settings → General**) and its own colours, brand mark, typography and email From name (in the client's **Settings → Branding**). Anything left blank uses your workspace branding from **Settings → Logo and colors**.
 
 [Client settings →](/app/clients/#client-settings)
 
