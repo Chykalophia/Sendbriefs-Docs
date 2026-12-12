@@ -1,89 +1,102 @@
 ---
 title: Connect your first client
-description: Add a client, attach the people who'll receive briefs, and decide how data flows in. About 10 minutes.
+description: Add a client, add the people who'll receive its briefs, and optionally link its Google Analytics or ClickUp data. About 10 minutes.
 sidebar:
   order: 4
 ---
 
-import Placeholder from '../../../components/Placeholder.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 
 <aside class="sb-tldr">
-<p class="sb-tldr-label">TL;DR</p>
-In <strong>Clients → New client</strong>, give the client a name and (optional) website + logo. Add at least one contact. Connect a data source for them from <strong>Settings → Integrations</strong>. That's the minimum needed to render a brief.
+  <p class="sb-tldr-label">TL;DR</p>
+  In <strong>Clients</strong>, click <strong>+ Add Client</strong>, give the client a name (and,
+  ideally, a primary contact), and click <strong>Create Client</strong>. Make sure someone at the
+  client has <strong>Reports</strong> on, on its <strong>Contacts</strong> page. That's all a brief
+  needs. Linking Google Analytics or ClickUp data is optional.
 </aside>
 
 ## What a client is in SendBriefs
 
-A "client" is the organization that receives your briefs. Each client record holds:
+A "client" is the organization that receives your briefs. Each client has:
 
-- **Basic profile** — name, optional website, optional logo.
-- **Contacts** — the people who work at this client. Each contact has an optional job-title role (15 options like Director, Marketing, Billing / Finance, Technical / Engineering, Stakeholder, etc.) and a `receive reports` toggle. The day-to-day point of contact is set separately on the client record as the *primary contact* — independent of the contacts list.
-- **Status** — active, inactive, or archived. Lets you keep historical clients findable without cluttering the active list.
+- **A profile**: name, slug, optional website and logo, and a default template.
+- **Contacts**: the people at the client. Each one has a **Reports** switch that decides whether they receive briefs by email. One of them is the **primary contact**.
+- **A status**: **Active**, **Inactive** or **Archived**. Archived clients leave your active lists but keep their briefs and contacts.
 
-Clients **do not log in**. When a brief is sent, recipients get an email with a signed link to a hosted client portal — no password required.
+People at a client don't need a SendBriefs login to get their briefs: a brief arrives in their inbox with the whole brief in the email. If someone at a client wants to read their briefs in the app, you can invite them with the **Client** role on the [Team](/app/team/) page; a Client login also sees drafts and your team's comments on that client's briefs, so read what it can see before you invite one. If your plan includes the [client portal](/settings/client-portal/), the email also links to the brief online, and the portal's access tier decides how that link is protected.
 
 ## Adding the client
 
-Open **Clients** in the sidebar, then click **+ Add Client** at the top.
+Open **Clients** in the sidebar, then click **+ Add Client**.
 
-<Placeholder type="screenshot" caption="New-client form with name, slug, website, logo, primary contact, default template fields" />
+<Screenshot
+  src="/screenshots/app/client-new.webp"
+  dark="/screenshots/app/client-new-dark.webp"
+  alt="The Add New Client form: Client Name, Slug, Website URL, Logo URL with an Upload file button, Default Report Template, and an optional Primary Contact section."
+/>
 
-You'll see:
+| Field                       | Required? | Notes                                                                                                                                                         |
+| --------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Client Name**             | Yes       | What you call them. Shows everywhere in the app.                                                                                                              |
+| **Slug**                    | Yes       | Made from the name (`acme-corp` for "Acme Corp"), and you can change it. At least 3 characters: lowercase letters, numbers and hyphens.                       |
+| **Website URL**             | No        | Must be a full URL if you fill it in.                                                                                                                         |
+| **Logo URL**                | No        | Paste a link to an image, or click **Upload file**.                                                                                                           |
+| **Default Report Template** | No        | Pre-selected when you start a brief for this client. **Use workspace default** leaves it to the workspace.                                                    |
+| **Primary Contact**         | No        | **Contact Name** and **Contact Email** of the client's main contact. They become the client's first contact, with **Reports** on, so they receive its briefs. |
 
-| Field | Required? | Notes |
-|---|---|---|
-| **Client name** | Yes | What you call them internally. Shows up everywhere in the app. |
-| **Slug** | Yes | Auto-generated from the name (`acme-corp` for "Acme Corp"). Used in URLs and the portal. Editable — only lowercase letters, numbers, hyphens. |
-| **Website URL** | No | Helps you orient when you have many clients with similar names. Must be a valid URL if provided. |
-| **Logo URL** | No | Used in the portal header and on white-label briefs. URL to a hosted image (not a file upload). |
-| **Primary contact name** | No (recommended) | The default "Send to" person. |
-| **Primary contact email** | No (recommended) | Same. Required before you can send a brief to this client. |
-| **Default template** | No | If you've created brief templates, pick the one that should preselect when starting a brief for this client. |
+Click **Create Client**. You land on the client's **Overview**.
 
-Click **Create**. You'll land on the client detail page.
+**Logo URL** and **Primary Contact** only show for owners and managers. A member who adds a client sees "A manager adds the contacts who receive this client's briefs." If your plan's client limit is reached, the client is created as **Inactive** and the app says so.
 
 ## Adding contacts
 
-Each client can have any number of contacts (people who work at that client). A contact has:
+When you send a brief, every contact of the client with **Reports** on is ticked as a recipient; you can untick people on the [send page](/app/brief-page/#send-this-brief). Each contact has:
 
-- **Name + email** — required.
-- **Phone** — optional.
-- **Role** — optional job title. Pick from a dropdown of 15 options: CEO / Owner, CTO, CFO, COO, VP / Executive, Director, Manager, Marketing, Sales, Operations, Technical / Engineering, Billing / Finance, Vendor / Partner, Stakeholder, Other. This is just organizational — it doesn't change what they receive.
-- **Receive reports** — toggle. On = this contact appears in the brief recipient list. Off = listed on the account but skipped at send.
+- **Name** and **email**: required.
+- **Phone**: optional, for your team only.
+- **Role**: optional, from a list of 15: CEO / Owner, CTO, CFO, COO, VP / Executive, Director, Manager, Marketing, Sales, Operations, Technical / Engineering, Billing / Finance, Vendor / Partner, Stakeholder, Other. It's for your own records and doesn't change what they receive.
+- **Receives reports**: on means they get the brief by email. Off keeps them on the client without emailing them.
 
-> **"Primary" is not a contact role.** Each client has a separate **primary contact name** and **primary contact email** on the client record itself. The primary contact may or may not also be a contact row — they're independent. If you only need one recipient, the primary contact fields on the client are enough.
+Open the client's **Contacts** page and click **Manage Contacts**. Its **Add New** tab adds a person; **Link Existing** adds someone who is already a contact of another client; **Import CSV** adds several at once.
 
-From the client detail page, open **Contacts** and click **Add contact**.
+<Screenshot
+  src="/screenshots/app/client-contacts.webp"
+  dark="/screenshots/app/client-contacts-dark.webp"
+  alt="A client's Contacts page: a table of name, email, role, phone and a Reports switch for each contact, a 'Set primary' button, and a Manage Contacts button."
+/>
 
-<Placeholder type="screenshot" caption="Contact form with name, email, phone, role dropdown, receive-reports toggle" />
+**Set primary** on a contact's row makes them the primary contact. Common patterns:
 
-Common patterns:
+- **Day-to-day contact plus executives**: the primary contact and a few senior people, all with **Reports** on.
+- **Billing / Finance** or **Technical / Engineering**: on the client for your records, usually with **Reports** off.
 
-- **Day-to-day contact + execs.** One primary contact (set on the client record), plus a few contact rows with roles like Director or VP, all with `receive reports` on.
-- **Billing / Finance** — set the role accordingly, usually with `receive reports` off — they only need invoice-related comms.
-- **Technical / Engineering** — the person who handles data connections. Often `receive reports` off.
+See [Contacts](/app/contacts/) for everything else.
 
-## Connecting data sources (optional in the current preview)
+## Linking the client's data (optional)
 
-Briefs in the current preview are mostly written in the block editor. You don't need any integration connected to ship a brief.
+You don't need any data connected to write and send a brief: you can write it all in the editor. Connect data when you want briefs to fill in numbers or tasks for you:
 
-The integrations surface (**Settings → Integrations**) shows three providers:
+1. In **Settings → Connected accounts**, click **Connect** on **Google Analytics** or **ClickUp** and sign in. You do this once for the workspace. **Slack** is marked **Coming soon**.
+2. On the client's **Overview**, the **Data streams** card links that client's GA4 property or ClickUp list. Data is linked per client, so one client's numbers never land in another's brief.
+3. In the brief editor, **Sync** pulls the latest data into fields like `{ga.sessions|number}`, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief.
 
-- **Google** (OAuth) — credentials stored on connect; no consumer feature uses them in the current preview.
-- **Slack** (OAuth) — same: connect flow stores credentials, no consumer feature yet.
-- **ClickUp** (personal API token) — paste a token from ClickUp Settings → Apps (tokens start with `pk_`). This one is wired up: the **Brief integrations** card lets you map a ClickUp list to a brief template, and items from the list auto-append as blocks into the matching draft brief.
+<Screenshot
+  src="/screenshots/app/client-overview.webp"
+  dark="/screenshots/app/client-overview-dark.webp"
+  alt="A client's Overview: the client name with Active status, website, cadence and 'Client since' date; More and 'New brief' buttons. Cards for Needs attention, Recently sent, Data streams and Assets, and on the right Schedule (cadence, next run, Pause schedule) and Recipients."
+/>
 
-For the full picture — what works, what's connection-only, what's roadmap — see [Integrations →](/settings/connected-accounts/).
+More in [Connected accounts](/settings/connected-accounts/).
 
 ## Common gotchas
 
-- **You don't need an integration to ship a brief.** The block editor + your written content is enough for most monthly briefs in the current preview.
-- **Slug field is auto-generated but editable.** Watch it before submitting — once you create the client, the slug is part of the portal URL and changing it later is more painful than getting it right at creation.
-- **Phone is optional and never displayed to recipients.** It's internal-only metadata.
-- **The "Primary" contact lives on the client record, not as a contact role.** If you only have one recipient, set the primary contact fields and skip the contacts list entirely.
+- **A new client has no schedule**, so no brief is due for it. On **New brief** it's tucked under "quiet client hidden": type its name in the search box, or click **Show**. Add a [schedule](/settings/scheduling/) when you want its briefs to come up in [Due briefs](/app/due-briefs/).
+- **Somebody has to receive it.** A send needs at least one contact with **Reports** on, or a primary contact email on a client with no other contacts. Otherwise the app says "This client has no contact to email. Add one, then send."
+- **Choose the slug with care.** You can change it later in the client's **Settings → General**, but the app warns that changing it breaks links in briefs you have already sent.
+- **A new workspace has one template, Weekly update.** Pick another for this client under **Default Report Template**, or import more from the gallery in [Settings → Templates](/settings/templates/).
 
 ## Next: send your first brief
 
-You have a client with at least one contact and (optionally) a data source. Time to actually write and send a brief.
+You have a client with someone to send to. Time to write and send a brief.
 
 [Send your first brief →](/getting-started/send-first-brief/)
