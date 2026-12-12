@@ -59,19 +59,19 @@ Below the name you see the **Title** pattern, and notes such as **Auto-calculate
   alt="The template editor: Back to templates, a 'Preview as' client picker, Preview, Fields and Data fields buttons, a settings strip (Cadence Weekly, Title, Approval Optional, Period Auto, Default, More…), and the template's blocks: 'This week' and 'Next week' sections."
 />
 
-The template editor works like the [brief editor](/app/brief-editor/): add blocks from the left, type `{` for data fields. Changes save on their own.
+The template editor works like the [brief editor](/app/brief-editor/): add blocks from the left, type `{` for data fields. Changes save on their own, except the **More…** settings, which need **Save**.
 
 **Preview as** fills the template with a real client's values. **Preview** shows the result; **Data fields** sets which fields are required and their fallbacks and formats.
 
 ### Settings strip
 
-| Setting      | What it does                                                                                                                                                                                                     |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Cadence**  | **Daily**, **Weekly**, **Biweekly**, **Monthly**, **Quarterly**, **Milestone**, **One-off** or **Custom**. Only regular cadences (weekly, biweekly, monthly, quarterly) can take [updates](/app/add-an-update/). |
-| **Title**    | The title pattern, for example `{client.name} — {brief.period}`.                                                                                                                                                 |
-| **Approval** | **Required** or **Optional** for briefs made from this template. If your workspace already requires approval, this has no effect. Needs a plan with approvals.                                                   |
-| **Period**   | **Auto** works out each brief's reporting period from the cadence; otherwise the author picks it.                                                                                                                |
-| **Default**  | Make this the workspace default template.                                                                                                                                                                        |
+| Setting      | What it does                                                                                                                                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cadence**  | **Weekly**, **Biweekly**, **Monthly**, **Quarterly**, **Milestone**, **Ad hoc** or **Custom**. **Daily** is listed, but SendBriefs won't save it. Only regular cadences (weekly, biweekly, monthly, quarterly) can take [updates](/app/add-an-update/). |
+| **Title**    | The title pattern, for example `{client.name} — {brief.period}`.                                                                                                                                                                                        |
+| **Approval** | **Required** or **Optional** for briefs made from this template. If your workspace already requires approval, this has no effect. Needs a plan with approvals.                                                                                          |
+| **Period**   | **Auto** works out each brief's reporting period from the cadence; otherwise the author picks it.                                                                                                                                                       |
+| **Default**  | Make this the workspace default template.                                                                                                                                                                                                               |
 
 ### More settings
 
