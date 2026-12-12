@@ -16,8 +16,8 @@ Click <strong>New brief</strong> in the sidebar, pick a client, write the brief,
 
 A brief in SendBriefs is built around three ideas:
 
-1. **A client and a period.** Briefs belong to a specific client over a specific reporting period (last week, last month, and so on). SendBriefs works out the period from the client's template and cadence.
-2. **A template.** Each brief starts from a template's blocks. A new workspace comes with one template, **Weekly update**: a weekly brief with a **This week** and a **Next week** list. More are in the template gallery under [Settings → Templates](/settings/templates/), and you can rename, restyle and rearrange anything.
+1. **A client and a period.** A recurring brief belongs to a client and a reporting period (last week, last month, and so on). SendBriefs works out the period from the client's template and cadence. A one-off brief, such as an annual review, has no period.
+2. **A template.** A recurring brief starts from a template's blocks; a one-off brief can start blank, from an earlier brief or from pasted text. A new workspace comes with one template, **Weekly update**: a weekly brief with a **This week** heading and a **Next week** heading, each over a bulleted list. More are in the template gallery under [Settings → Templates](/settings/templates/), and you can rename, restyle and rearrange anything.
 3. **Blocks.** A brief is a stack of blocks: text, lists, metric tiles, tables, charts, images and more. **Section** blocks group other blocks under a title.
 
 Each brief moves through these states: **Draft** → **Pending approval** (in review) → **Approved** → **Sent**, with **Changes requested** when a reviewer sends it back. Without approval, a draft goes straight to sent.
@@ -70,11 +70,12 @@ What to check:
 
 ## Step 5: Submit for review (if your workspace requires it)
 
-If approval is required, the button at the top right reads **Submit for review**. While the brief is in review it's locked for editing, and everyone who can approve it gets a notification. By default, owners and managers can submit, approve and send; members can do those only if they're given [brief permissions](/app/team/#brief-permissions).
+If approval is required, the button at the top right reads **Submit for review**. While the brief is in review it's locked for editing, and everyone who can approve it gets a notification. By default, owners and managers can submit, approve and send. A member needs [brief permissions](/app/team/#brief-permissions): **Submit briefs for review** covers any brief, while **Approve their own briefs** and **Send their own briefs** cover only briefs they created.
 
 Reviewers can:
 
 - **Approve**: the brief is approved and can be sent.
+- **Approve with changes**: the brief is approved and sends itself once every must-fix comment is resolved.
 - **Request changes**: the brief comes back to you with a note. Fix it and **Resubmit**.
 
 If approval isn't required, you'll see **Send** directly, and **Submit for review** is still in **⋯ More actions** if you'd like a second pair of eyes. See [Edits & approvals](/flows/edits-and-approvals/).
@@ -90,7 +91,7 @@ There's **no "send a test to me" button on a brief**. Ways to check it before th
 **Settings → Email layout** → open a layout → **Preview** → **Email myself**. This sends a sample of the email's frame, with placeholder content, to your own inbox, so you can see how real email apps (Outlook, Gmail and others) show it.
 
 ### A copy to yourself
-**Settings → Email sending** → **Send a copy to our internal addresses** BCCs your own addresses on every brief the workspace sends. Turn it on and you get the real email each time.
+**Settings → Email sending** → **Send a copy to our internal addresses** copies your own addresses on every brief the workspace sends, as BCC (the default) or CC. Turn it on and you get the real email each time.
 
 ### Smoke-test client
 Create a client with yourself as its contact, with **Receive reports** on, and send to that client first. It counts towards your plan's clients, so archive it when you're done.
