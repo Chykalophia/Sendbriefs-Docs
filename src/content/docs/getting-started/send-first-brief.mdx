@@ -1,6 +1,6 @@
 ---
 title: Send your first brief
-description: Start the brief from New brief, fill in the template's sections, submit for review if needed, send. About 15 minutes the first time. Two minutes the second time.
+description: Start the brief from New brief, write it in the editor, submit it for review if your workspace needs that, then send it. About 15 minutes the first time.
 sidebar:
   order: 5
 ---
@@ -9,18 +9,18 @@ import Placeholder from '../../../components/Placeholder.astro';
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Click <strong>New brief</strong> in the sidebar, pick a client, fill in the template's sections, send. The brief lands in your client's inbox and in their hosted portal. About 15 minutes the first time.
+Click <strong>New brief</strong> in the sidebar, pick a client, write the brief, then <strong>Send</strong>. The brief lands in your client's inbox and in their client portal. About 15 minutes the first time.
 </aside>
 
 ## The mental model
 
 A brief in SendBriefs is built around three ideas:
 
-1. **A client and a period.** Briefs belong to a specific client over a specific reporting period (last month, last week, etc.). For a recurring brief, SendBriefs works out the period from the client's template and cadence, unless the template asks you to pick it.
-2. **Sections defined by the template.** A brief is organized into named sections. The starter templates ship with **Done / In Progress / To Do / Additional Notes** — but templates can rename, restyle, and rearrange them freely. The four defaults are a starting point, not a hard rule.
-3. **Blocks inside sections.** Each section is a stack of blocks (text, headings, metrics, tables, callouts, images, charts). The editor's `/` slash-menu adds blocks.
+1. **A client and a period.** A recurring brief belongs to a client and a reporting period (last week, last month, and so on). SendBriefs works out the period from the client's template and cadence, unless the template asks you to pick it. A one-off brief, such as an annual review, needn't have a period.
+2. **A template.** A recurring brief starts from a template's blocks; a one-off brief can start blank, from an earlier brief or from pasted text. A new workspace comes with one template, **Weekly update**: a weekly brief with a **This week** heading and a **Next week** heading, each over a bulleted list. More are in the template gallery under [Settings → Templates](/settings/templates/), and you can rename, restyle and rearrange anything.
+3. **Blocks.** A brief is a stack of blocks: text, lists, metric tiles, tables, charts, images and more. **Section** blocks group other blocks under a title.
 
-Each brief moves through a state machine: `draft → pending_approval → approved → sent`, with `changes_requested` as a side path.
+Each brief moves through these states: **Draft** → **Pending approval** (in review) → **Approved** → **Sent**, with **Changes requested** when a reviewer sends it back. Without approval, a draft goes straight to sent.
 
 ## Step 1: Click "New brief"
 
@@ -30,96 +30,98 @@ In the left sidebar, under **BRIEFS**, click **New brief**.
 
 **Who's this brief for?** shows the clients that have a brief due, most urgent first. Click the client's tile, or search for the client by name.
 
-SendBriefs creates the draft for the current period and opens it in the editor. If a draft for that period already exists, you're taken to it instead.
-
-- To write a brief for a different period, click **Other…** on the tile, pick the period and click **Create draft**.
+- **A client with a brief due**: clicking its tile creates the draft for that period and opens it in the editor. If a draft for that period already exists, you're taken to it instead. To write a brief for a different period, click **Other…** on the tile.
+- **A client with no schedule**: it has no brief due, so its tile reads **Up to date · pick what to make**. A client you've just added is also tucked under "quiet clients hidden": type its name in the search box (or click **Show**). Click the tile, pick the period from the strip and click **Create draft**.
 - For a brief outside the client's schedule, use **Start a one-off brief**.
 
 See [New brief](/app/new-brief/) for every option. Teammates who only add their part to a brief use [Add an update](/flows/add-an-update/) instead.
 
-## Step 3: Fill in the sections
+## Step 3: Write the brief
 
-The editor shows the template's sections stacked, each collapsible. Click any section header to expand.
+The editor shows the brief's blocks from top to bottom, with a **Blocks** panel on the left. Click into any block and type. Your work saves as you go.
 
-<Placeholder type="screenshot" caption="Brief editor — sections collapsed at the top, one expanded showing blocks inside" />
+<Placeholder type="screenshot" caption="The brief editor: the Blocks panel on the left and the brief's blocks in the middle" />
 
-For each section, type your update or use **`/`** to open the block picker. Available block types include:
+To add a block, click it in the **Blocks** panel or drag it into place. You can also type **`/`** in a text block to pick one. The blocks come in groups:
 
-- **Paragraph, Heading, Quote, List, Checklist** — text and structure
-- **Metric, Gauge, Sparkline, StatsGrid** — numeric callouts
-- **Table** — tabular data
-- **Image** — embedded screenshots or assets
-- **Callout** — for wins, blockers, asks
-- **Divider, Section, Column** — layout helpers
-- **Sentiment, ChannelGrid** — specialized blocks
+- **Text**: Paragraph, Heading 1–3, Callout, Quote, Divider
+- **Lists**: Bulleted list, Numbered list, Checklist, Columns
+- **Data**: Metric tile, Stats grid, Comparison card, Sparkline, Gauge, Sentiment bar
+- **Structured**: Table, Channel grid, Decision tiles, Thumbnail grid, Keyword movement, Chart, Image, Embed, Section
 
-Empty sections render nothing in the final brief — only the sections you fill in show up to the recipient.
+Type **`{`** to add a data field such as the client's name or the period. Each section has **Draft with AI** to write a first draft for you. See [The brief editor](/app/brief-editor/) for all of it.
 
-> **Layout mode: `strict` vs `flexible`.** In `strict` (default), every block lives inside a section. In `flexible`, some blocks can sit outside sections — useful for a hero callout at the top. Usually leave it alone.
+A section with nothing in it doesn't appear in the brief your client receives.
+
+> **Section layout: Strict or Flexible.** With **Strict** (the default), once a brief has a section, everything goes inside a section. **Flexible** lets sections and other blocks mix freely, for example a callout above the first section. Usually leave it alone; it's set per template or per client.
 
 ## Step 4: Preview
 
-Click **Preview** at the top of the editor. The brief renders the way the client will see it in their portal — branded chrome, your colors, your logo.
+Click **Preview** at the top of the editor and choose **View email** or **View portal**. Each shows the brief the way your client will see it, with your logo and colors.
 
-<Placeholder type="screenshot" caption="Preview pane showing the rendered brief with the client's branding" />
+<Placeholder type="screenshot" caption="The email preview of a brief, with its From, To and Subject lines" />
 
 What to check:
 
-- **Are the right sections populated?** Empty sections are hidden in the rendered output.
-- **Do the numbers and dates make sense?** Most data in the current preview is written directly; data integrations are limited (see [Integrations](/settings/connected-accounts/)).
+- **Is everything you wrote there?** Empty sections are left out.
+- **Do the numbers and dates make sense?** Data fields fill in from the client and period, and from Google Analytics or ClickUp once the client has that source linked (see [Connected accounts](/settings/connected-accounts/)). Anything else you type yourself.
 - **Does the branding match expectations?** Logo and accent colors.
-- **Does the period header read correctly?**
+- **Does the period read correctly?**
 
 ## Step 5: Submit for review (if your workspace requires it)
 
-If approval is required, click **Submit for review**. The brief is locked while it's in review, and the approvers get a notification. By default, Owners and Managers can submit and approve.
+If approval is required, the button at the top right reads **Submit for review**. While the brief is in review it's locked for editing, and everyone who can approve it gets a notification. By default, owners and managers can submit, approve and send. A member needs [brief permissions](/app/team/#brief-permissions): **Submit briefs for review** covers any brief, while **Approve their own briefs** and **Send their own briefs** cover only briefs they created.
 
 Reviewers can:
 
-- **Approve**: the brief is approved, and can be sent.
+- **Approve**: the brief is approved and can be sent.
+- **Approve with changes**: the brief is approved and sends itself once every must-fix comment is resolved.
 - **Request changes**: the brief comes back to you with a note. Fix it and **Resubmit**.
 
-If approval isn't required, you'll see **Send** directly. See [Edits & approvals](/flows/edits-and-approvals/).
+If approval isn't required, you'll see **Send** directly, and **Submit for review** is still in **⋯ More actions** if you'd like a second pair of eyes. See [Edits & approvals](/flows/edits-and-approvals/).
 
 ## Step 6: Sanity-check before sending
 
-There's **no dedicated "send test to me" button on a brief** in the current preview. Three ways to sanity-check rendering before the client sees it:
+There's **no "send a test to me" button on a brief**. Ways to check it before the client sees it:
 
-### In-app preview
-Use the Preview pane for the rendered version with full branding. Good for catching layout issues.
+### Email and portal preview
+**Preview → View email** in the editor, or **Preview Email** on the brief page, shows the email as it will be sent, with its real Subject line. The **To** line is a placeholder: the real recipients are the client's contacts, and you pick them on the send page (Step 7). The **From** line shows the workspace's sender; if the client has its own **From name on emails** (in the client's **Settings → Branding**), the real email uses that name.
 
 ### Email layout sample
-Settings → Email Layout → open a layout → **Email myself**. This sends a sample of the wrapper to your inbox with placeholder content — confirms the email renders correctly in real email clients (Outlook, Gmail, etc.).
+**Settings → Email layout** → open a layout → **Preview** → **Email myself**. This sends a sample of the email's frame, with placeholder content, to your own inbox, so you can see how real email apps (Outlook, Gmail and others) show it.
+
+### A copy to yourself
+**Settings → Email sending** → **Send a copy to our internal addresses** copies your own addresses on every brief the workspace sends, as BCC (the default) or CC. Turn it on and you get the real email each time.
 
 ### Smoke-test client
-Create a client record with your own email on a `receive reports`-on contact. Send to that client first to see the actual brief in your inbox. Most teams use this pattern.
+Create a client with yourself as its contact, with **Receive reports** on, and send to that client first. It counts towards your plan's clients, so archive it when you're done.
 
 ## Step 7: Send to the client
 
 When the preview looks right:
 
-1. Click **Send** on the brief.
-2. Confirm the recipient list (every contact on this client with `receive reports` on).
-3. Confirm.
+1. Click **Send**. A **Send this brief** page opens; nothing goes out until you press its last button.
+2. Check the recipients. Every contact of this client with **Receive reports** on is ticked; untick anyone who shouldn't get this one.
+3. Check **Before it goes**, then click **Send to N people**.
 
-The brief moves to `sent`. You'll see a confirmation, and the brief appears in the **Sent** tab on the Reports list.
+The brief moves to **Sent**. It's listed on the [Briefs](/app/briefs/) page under the **Sent** tab.
 
-> For recurring monthly briefs, scheduling lives at [Settings → Scheduling](/settings/scheduling/), not on the individual brief. See [Monthly client reporting](/flows/monthly-reporting/) for the full schedule-and-forget workflow.
+> To have SendBriefs make each period's draft for you, add a schedule in [Settings → Scheduling](/settings/scheduling/). A schedule makes drafts; it never sends them. See [Monthly client reporting](/flows/monthly-reporting/) for the whole routine.
 
 ## Step 8: Watch delivery
 
-Open the sent brief. Two cards show what happened:
+Open the sent brief. Two places show what happened:
 
-- **Engagement bar** (top of the brief) — aggregate cadence, comment count, open count, open rate, and send time.
-- **Delivery card** (below the brief) — recipient-by-recipient table with **Delivered** and **Opened** icons per row, and aggregate Recipients / Delivered / Opened totals.
+- **Seen by** (right side of the brief page): one row per recipient with the strongest sign that they got it: **Read in portal**, **Clicked a link**, **Opened**, **Delivered** or **Bounced**, plus an "N of M read" count and views of shared links.
+- **Engagement bar** (below the brief): the cadence, the number of comments and how many recipients read it.
 
-Clicks are tracked but not shown as a column — open the per-recipient detail to see them. Portal views are tracked too but not shown in the UI yet.
+With engagement tracking off in [Email sending](/settings/email-sending/#engagement-tracking), Seen by shows delivery only and the engagement bar is hidden.
 
-Don't read too much into "0 opens" — many email clients block the tracking pixel. Treat opens as best-effort, deliveries as reliable.
+Don't read too much into a recipient who hasn't opened it: many email apps block open tracking, and some open emails automatically. Treat opens as a hint and deliveries as reliable.
 
 ## You did it
 
-You shipped a brief. Every brief after this one is faster — the four sections become muscle memory, and your saved templates speed up the structure for new clients.
+You shipped a brief. Every brief after this one is faster: the template gives you the shape, and the next period's draft can start from this one's text (**Start from** under **Other…** on [New brief](/app/new-brief/#choose-another-period)).
 
 ## Next: what comes next
 

@@ -9,14 +9,14 @@ import Placeholder from '../../../components/Placeholder.astro';
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Annual reviews aren't bigger monthly briefs — they're a different shape. Build them in December (or your fiscal Q4) using twelve months of data. Plan <strong>30-45 minutes per client</strong> of human-written commentary on top of the auto-rendered numbers. Send the first week of January.
+Annual reviews aren't bigger monthly briefs — they're a different shape. Write each one as a <strong>one-off brief</strong> in December (or your fiscal Q4), with the year in its title. Plan <strong>30-45 minutes per client</strong> of human-written commentary. Send it yourself in the first week of January.
 </aside>
 
 ## Why annual reviews are different
 
 A monthly brief is news — "here's what happened in May." An annual review is narrative — "here's the year, here's what we did about it, here's where we go next."
 
-The data work is automated. The narrative work isn't.
+Gathering the year's numbers takes some looking up. The narrative work is where the time goes.
 
 ## Suggested structure
 
@@ -38,27 +38,37 @@ You can swap blocks. The structure matters more than the specific items — annu
 
 Block out **half a day** in early-to-mid December. The commentary work is the time sink, not the data.
 
-### Start each review as a one-off brief
+### How SendBriefs treats an annual review
 
-An annual review is outside a client's regular schedule, so each one is a one-off brief. A one-off brief doesn't start from a template: **Start a one-off brief** offers a blank page, a copy of a past brief, paste or import, or a description. So there's no annual-review template to build. Instead:
+An annual review sits outside a client's regular schedule, so it's a **one-off brief**:
 
-- **The first year**, use **Describe it**. Write a sentence such as "Year-end review covering all of 2026: highlights, what didn't work, goals vs. actuals and next year's priorities", and SendBriefs proposes section headings you can edit before the draft is made. If **Describe it** is greyed out, start from **Blank page** and add the sections from [Suggested structure](#suggested-structure) yourself.
-- **From the second year**, use **Copy a past brief** and pick last year's review for that client. The copy keeps its sections and blocks; rewrite the prose. The list only shows that client's own briefs, so this works client by client.
+- It doesn't start from a template. You start it blank, from a copy of an earlier brief, from pasted text, or from an outline SendBriefs suggests.
+- It has no reporting period unless you give it one. With **Describe it**, name the dates in your description ("covering July 2025 to June 2026" for a fiscal year) and it shows the period it read before you create the draft. Either way, put the year in the title, for example "Northwind — 2026 year in review".
+- Live data fields from Google Analytics or ClickUp aren't tied to the year. Type the year's numbers into **Metric tile**, **Stats grid**, **Comparison card** and **Chart** blocks yourself.
 
 ### For each client
 
 1. Click **New brief** in the sidebar.
 2. Pick the client.
-3. Choose **Start a one-off brief**, then **Describe it** or **Copy a past brief** as above. See [New brief → One-off briefs](/app/new-brief/#one-off-briefs).
-4. Give it a title that names the year, for example "2026 in review", and create the draft.
-5. **Fill in the sections**, using the [suggested structure](#suggested-structure). Per-client variation lives in the prose and in the data fields.
-6. **Sanity-check the render.** There's no "send test to me" button on a brief; use the Preview pane, the Email Layout's "Email myself" button, or send to a smoke-test client first.
+3. Choose **Start a one-off brief**, then how to start it. See [New brief → One-off briefs](/app/new-brief/#one-off-briefs).
+   - **Describe it**: write a sentence such as "Year-end review covering all of 2026: highlights, what didn't work, goals vs. actuals and next year's priorities" and SendBriefs proposes section headings for you to edit before the draft is made. If it's greyed out and marked **Not set up yet**, start from **Blank page** and add the sections from [Suggested structure](#suggested-structure) yourself.
+   - **Copy a past brief**: pick last year's review for this client, then rewrite the prose. The copy keeps its sections and blocks. The list only shows this client's own briefs.
+   - **Blank page** or **Paste or import**: build it yourself, or paste a draft you wrote elsewhere.
+4. Give it a title with the year in it.
+5. **Write the sections.** Use the structure above, with a **Section** block for each part. Each section has **Draft with AI** if you want a first draft to edit.
+6. **Sanity-check the render.** There's no "send test to me" button on a brief; use **Preview → View email**, the email layout's **Email myself** button, or send to a test client first. See [Send your first brief → Sanity-check](/getting-started/send-first-brief/#step-6-sanity-check-before-sending).
 
 Repeat for every client. If you have 20 clients, this is roughly 10-15 hours of writing. It's also the highest-leverage 15 hours of the year — these briefs end up in renewal conversations more often than any monthly does.
 
-### Schedule
+Next year, start each client's review with **Copy a past brief** so this year's structure carries over.
 
-Plan to send each review on the first business day of January (or fiscal Q1). Strongly recommended: turn on internal approval so a teammate reads each one before send. Annual reviews are the worst place to ship a typo.
+### Get a second reader
+
+Annual reviews are the worst place to ship a typo. Before sending, choose **Submit for review** from **⋯ More actions** in the editor so a teammate reads it, even if your workspace doesn't require approval. To require it for every brief, see [Approvals](/settings/approvals/).
+
+### Send
+
+SendBriefs doesn't schedule a send for a set date: you send each brief yourself. Pick the day (the first business day of January, or of your fiscal Q1, works well), open each review and click **Send**.
 
 ## The "what didn't work" block
 
@@ -104,7 +114,7 @@ Don't make this the loudest block. The brief is the value demonstration — the 
 
 ## What to do if a client churns mid-year
 
-Write a **partial-year review** instead. Same structure, but it covers the engagement start to the last brief date.
+Write a **partial-year review** instead: another one-off brief, covering engagement start to the last brief, with those dates in the title.
 
 This is a relationship-closer. Even when an engagement ends, sending a thoughtful summary of what was accomplished leaves a positive door open.
 
@@ -114,27 +124,27 @@ The renewal CTA doesn't apply here. Replace it with a "thanks for the trust" not
 
 Annual reviews reference 12 months of data. A few things to check:
 
-- **Integration continuity.** If the GA4 connection broke or was reconnected mid-year, the year-over-year chart may have a gap or skew. Spot-check the data; add a note in prose if there's an anomaly to explain.
-- **Period boundaries.** Calendar year in the client's time zone is the standard. If you start with **Describe it**, name the dates in your description ("covering July 2025 to June 2026" for a fiscal year): it shows the period it read before you create the draft. Either way, put the year in the title.
-- **Trend chart sample size.** If you've only worked with this client for 6 months, you only have 2 quarters of data. The chart will show what's available; just acknowledge it in prose ("our first half of the engagement").
+- **Integration continuity.** If the GA4 connection broke or was reconnected mid-year, the source itself may have a gap. Spot-check the data; add a note in prose if there's an anomaly to explain.
+- **Year boundaries.** Use the calendar year in the client's time zone, or your fiscal year if you work on one, and say which in the brief.
+- **Thin history.** If you've only worked with this client for 6 months, you only have 2 quarters of data. Chart what you have and acknowledge it in prose ("our first half of the engagement").
 
-## Schedule and approvals
+## Timing and approvals
 
 For the actual send:
 
 - Send the first business day of January (or fiscal Q1).
-- Send between 9-10 am client-local (matches your monthly cadence).
-- **Turn on internal approval** for annual reviews even if you don't use it for monthlies. A second reader catches typos and tone issues that you'll miss after staring at the brief for 45 minutes.
+- Send in the client's morning, when it's likely to be read.
+- **Get a second reader** for annual reviews even if you don't for monthlies. A second reader catches typos and tone issues that you'll miss after staring at the brief for 45 minutes.
 
 ## Common gotchas
 
 - **Don't ship the same prose to multiple clients.** It's tempting after writing 20 of these. But "Priority 2 for 2026" should be specific to each client. Clients catch generic copy faster than you'd think.
-- **Time zones for "the year" boundary.** A calendar year in a client's Sydney time zone may differ from yours in Chicago by a day. Use the client's time zone — same convention as monthly briefs.
+- **Time zones for "the year" boundary.** A calendar year in a client's Sydney time zone may differ from yours in Chicago by a day. Use the client's time zone when you pull the numbers.
 - **Goals-vs-actuals only works if goals were set.** If you didn't track explicit goals, either skip that block or write the goals retrospectively (and label them as retrospective).
 - **Trend chart can look thin for newer clients.** If you have only 2-4 quarters of data, the chart shows what it can. Acknowledge in prose if needed.
 
 ## See also
 
-- [New brief → One-off briefs](/app/new-brief/#one-off-briefs) — the ways to start an annual review
+- [New brief → One-off briefs](/app/new-brief/#one-off-briefs) — the ways to start a one-off brief
 - [Edits & approvals](/flows/edits-and-approvals/) — the approval workflow for high-stakes sends
 - [Monthly client reporting workflow](/flows/monthly-reporting/) — the cadence this is the capstone of
