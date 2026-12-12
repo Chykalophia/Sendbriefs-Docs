@@ -50,7 +50,7 @@ Schedules live at **[Settings → Scheduling](/settings/scheduling/)**. Click **
 
 - **Schedule name**, **Client** and **Template**.
 - **Frequency**: **Daily**, **Weekly** or **Monthly**. (Templates can also be biweekly or quarterly, but a schedule runs daily, weekly or monthly.)
-- **Day of week** (weekly) or **Day of month** (monthly), **Hour of day** and **Timezone**: when each period's brief is due.
+- **Day of week** (weekly) or **Day of month** (monthly), **Hour of day** and **Timezone**: when the schedule runs each period. They don't change when a brief counts as due: [Due briefs](/app/due-briefs/) counts a weekly brief as due from each Monday and a monthly one from the 1st of the month (a daily schedule counts as weekly).
 - **Auto-generate a draft each period**: off by default, so a draft is made when the first [update](/app/add-an-update/) for the client arrives in the period. Turn it on to get a blank draft every period, even with no updates.
 
 A schedule makes drafts; it never sends a brief. **Run now** on the Scheduling page makes this period's draft straight away without changing the schedule.
@@ -76,11 +76,11 @@ For each brief:
 4. If something is genuinely interesting (a record high or low, a campaign that worked), add a line of commentary.
 5. **Send** it, or **Submit for review** if your workspace requires approval.
 
-To act on many at once, tick them on the [Briefs](/app/briefs/) page and use **Approve All** or **Send** in the bar that appears. Each brief is handled on its own, and a banner reports any that couldn't be approved or sent.
+To act on many at once, tick them on the [Briefs](/app/briefs/) page and use **Approve All** or **Send All** in the bar that appears. Each brief is handled on its own, and a banner reports any that couldn't be approved or sent.
 
 ### After sending
 
-You'll see a **Brief sent** notification in the app for each brief that goes out (email too, if you turn it on in [Settings → Notifications](/settings/notifications/)). Each brief's **Seen by** card shows who received and read it.
+When someone else sends a brief you created, you get a **Report sent** notification in the app once it has gone out, and by email too if **Your reports sent** is on for email in [Settings → Notifications](/settings/notifications/). Sending your own brief doesn't notify you. When a member sends their own brief using their [brief permissions](/app/team/#brief-permissions), owners and managers get a note in the app saying so. Each brief's **Seen by** card shows who received and read it.
 
 ### Through the week: respond to substance
 
@@ -131,7 +131,7 @@ To be honest about gaps:
 
 - **No scheduled sending.** A person sends each brief, from its own send page or in bulk from Briefs. The one exception is a reviewer's **Approve with changes**, which sends the brief once its must-fix comments are resolved (see [Edits & approvals](/flows/edits-and-approvals/#reviewing)).
 - **No bulk schedule setup.** You add schedules one client at a time.
-- **No Slack digest of sent briefs.** Slack is marked "Coming soon" in Connected accounts. You get **Brief sent** notifications in the app, and by email if you turn that on.
+- **No Slack digest of sent briefs.** Slack is marked "Coming soon" in Connected accounts. The app's own **Report sent** notification only tells a brief's author when someone else sends it.
 - **No correction note.** If a brief went out with bad data, fix the brief, add a line at the top saying what changed, then use **Send update** on the brief page to send the new version to the same people.
 
 ## See also
