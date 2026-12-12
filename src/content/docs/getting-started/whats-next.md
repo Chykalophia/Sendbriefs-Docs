@@ -23,7 +23,7 @@ What the template keeps:
 - The brief's blocks as they are, text included. Remove anything client-specific afterwards.
 - No client and no live values: data fields fill in again for each client and period.
 
-A saved template starts with the cadence **Ad hoc**, with no fixed period. To use it for a recurring brief, open it from **Settings → Templates**, click **Edit** and set its **Cadence**: **Daily**, **Weekly**, **Biweekly**, **Monthly** or **Quarterly**.
+A saved template starts with no fixed period: its **Cadence** reads **Ad hoc** in the template editor and **One-off** in the template list. To use it for a recurring brief, open it from **Settings → Templates**, click **Edit** and set its **Cadence**: **Daily**, **Weekly**, **Biweekly**, **Monthly** or **Quarterly**.
 
 Full guide: [Templating a recurring brief →](/flows/templating-recurring/)
 
