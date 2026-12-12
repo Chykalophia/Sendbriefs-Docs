@@ -5,11 +5,13 @@ sidebar:
   order: 4
 ---
 
-import Placeholder from '../../../components/Placeholder.astro';
-
 <aside class="sb-tldr">
-<p class="sb-tldr-label">TL;DR</p>
-Internal approval is built in: briefs move through <strong>draft → pending_approval → approved → sent</strong> with a <strong>changes_requested</strong> side path. Reviewers are workspace members (Owners and Admins by default). Use approvals only where they're worth the friction — major accounts, high-stakes data, new client relationships.
+  <p class="sb-tldr-label">TL;DR</p>
+  Internal approval is built in: a brief goes <strong>Draft → In review → Approved → Sent</strong>,
+  with <strong>Changes requested</strong> as a side path. Owners and Managers review, and approval
+  can be required for the whole workspace, a role, a client or a template. Approval flows can take
+  the right to approve or send away from people; they can't give it to a Member. Use approvals only
+  where they're worth the friction: major accounts, high-stakes data, new client relationships.
 </aside>
 
 ## When approvals are worth the friction
@@ -21,148 +23,125 @@ Approval workflows trade speed for safety. They're worth it when:
 - You're **early in a relationship** and want extra eyes on the first 3-6 sends.
 - The **brief includes prose commentary** that benefits from a second editor's read.
 
-For routine work — established clients, well-tested templates, low-stakes commentary — send-without-approval and rely on the Friday review habit to catch issues.
+For routine work — established clients, well-tested templates, low-stakes commentary — send without approval and rely on a weekly review habit to catch issues.
 
 ## How internal approval works
 
-The brief state machine has four primary states plus one side state:
+A brief moves through these states:
 
 ```
-draft ───► pending_approval ───► approved ───► sent
-              │      ▲
-              ▼      │
-         changes_requested
+Draft ───► In review ───► Approved ───► Sent
+             │    ▲
+             ▼    │
+       Changes requested
 ```
 
-### Configuring the workspace policy
+**In review** is shown as **Pending approval** on the brief's page and **Pending** on the Briefs page. When approval isn't required, a brief can go straight from Draft to Sent.
 
-Approval behavior is configured at **Settings → Reports → Approvals**. You can:
+### Turning approval on
 
-- Set a **default policy** for the whole workspace (e.g., "all briefs require approval before send").
-- Create **per-client overrides** (e.g., "Acme briefs skip approval, others require it"). The settings page has a client dropdown for adding overrides.
-- Toggle approvals off entirely — briefs go straight from `draft` to `sent` when you click Send.
+Approval is set in [Settings → Approvals](/settings/approvals/):
 
-Owners and Admins have access to this tab (`settings:update` permission).
+- **Require approval before sending any brief** turns it on for the whole workspace.
+- **New Approval Flow** adds a rule for the whole workspace (**Workspace Default**), a role or a client with **Off**, **On** or **Enforced**, and ticks for **Can Approve Reports** and **Can Send Reports**. Those ticks only take rights away: unticked, they stop people the flow covers from approving or sending. Ticked, they give nobody a right their role or brief permissions don't already give.
+- A [template](/settings/templates/#settings-strip) can also require approval for every brief made from it.
 
-### Submitting for approval
+The most specific rule wins, except that an **Enforced** workspace rule beats everything. See [Which rule wins](/settings/approvals/#which-rule-wins).
 
-When a brief is ready, click **Submit for approval** in the editor (instead of **Send**). The brief moves to `pending_approval`. Designated approvers get a `report_submitted` notification (in-app + email by default).
+### Submitting for review
 
-### Approver experience
+When a brief is ready, click **Submit for review**. The brief is locked while it's in review, so what the reviewer approves is what goes out, and the approvers get a [notification](/emails/team-notifications/).
 
-The approver opens the brief from their notification. They see the full rendered preview and can:
+By default only Owners and Managers can submit. A Member can be allowed to submit any brief with [brief permissions](/app/team/#brief-permissions). While the brief is a draft, Members add their part with [Add an update](/flows/add-an-update/), where the client's template takes updates from teammates.
 
-- **Approve** — brief moves to `approved`. From here, you or any sender can move it to `sent`.
-- **Request changes** — brief moves to `changes_requested` with the approver's note. The author gets a notification.
+### Reviewing
 
-After **Request changes**, the brief is back with the author. They fix what was flagged, submit again, and it returns to `pending_approval`.
+A reviewer can act from the brief's page (**Approve**, **Request changes**), or review in the editor: select text to leave a **Must fix**, **Suggestion** or **Note** comment, then **Finish review** and choose **Approve**, **Approve with changes** or **Request changes**. See [The brief editor → Reviewing](/app/brief-editor/#reviewing).
+
+- **Approve**: the brief is approved and ready to send.
+- **Approve with changes**: approved now; it sends itself once every must-fix comment is resolved, with no second review.
+- **Request changes**: the brief goes back to the author with the reviewer's note, and the author gets a notification. They fix it in the editor and **Resubmit**.
 
 ### Who can approve
 
-Approval authority follows workspace roles:
+| Role        | Can approve a brief in review?                                                                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**   | Yes, unless an approval flow that covers them has **Can Approve Reports** unticked.                                                                                                          |
+| **Manager** | Yes, unless an approval flow that covers them has **Can Approve Reports** unticked.                                                                                                          |
+| **Member**  | No. With [brief permissions](/app/team/#brief-permissions), a Member can approve a brief they created themselves, from draft, without a review. An approval flow can't let a Member approve. |
 
-| Role | Can approve? |
-|---|---|
-| **Owner** | Yes |
-| **Admin** | Yes |
-| **Member** | No (unless the workspace explicitly assigns approver duties to a Member) |
+To keep someone from approving or sending a client's briefs, add a **Client-Specific** or **Role-Based** flow with the box unticked. There's no way today to have one particular person approve a particular client's briefs: a Client-Specific flow applies to everyone who works on that client. **User-Specific** appears as a scope, but its person list is empty, so it can't be used yet.
 
-There's no per-client approver assignment in the current preview. If you need that level of granularity (e.g., "Sam approves all Acme briefs"), the closest path today is: assign Sam as an Admin, give them sole responsibility for Acme briefs by convention, and rely on the workspace MFA + audit trail for accountability.
+### Moving back to draft
 
-### Reverse transitions
+- **Withdraw** takes a brief out of review. Anyone working on it can, Members included.
+- **Move to draft** after changes were requested.
+- **Unapprove** returns an approved brief to draft (Owners and Managers, and a Member allowed to approve their own briefs, for those).
 
-Briefs can also move backwards through the state machine:
-
-- `sent → draft` — you noticed an error after send and need to fix and resend.
-- `approved → draft` — approver caught something between approval and send.
-- `pending_approval → draft` — author wants to pull it back before review.
-
-These are deliberate "I changed my mind" paths. Each transition is logged.
+Each change is recorded in the brief's history. A **sent** brief never goes back to draft; see [Handling client edit requests after send](#handling-client-edit-requests-after-send).
 
 ## Self-approval
 
-If you're the only person in the workspace and approvals are required, you'll still need to click Approve on your own brief before send.
-
-Most solo workspaces just leave approvals off — the friction isn't worth it when you're the only reviewer.
+Owners and Managers can approve their own briefs. If you're the only person in the workspace, most of the time it's simpler to leave approval off.
 
 ## What's not in the product today
 
-Setting expectations honestly. These are common asks but aren't built yet:
+### Approval by the client
 
-### External (client-side) approval
+There's no "the client must approve before send" workflow. If a client wants to see a brief first, the workaround is:
 
-There's no built-in "the client must approve before send" workflow. If a client wants to review briefs in advance, the manual workaround is:
-
-1. Use **Send test to me** to render the brief.
-2. Forward to the client with "preview — let me know if changes needed."
-3. Edit if needed; send the final via SendBriefs.
-
-When external approval ships, this page will document it.
-
-### Bulk approve
-
-Each brief in `pending_approval` is approved one at a time today. If you have 20 briefs queued and they all look fine, that's 20 clicks. For very large rosters, ask support — there's a CLI path that can handle bulk approve as a one-off.
+1. Open **Preview Email** on the brief's page to see the email exactly as it will look.
+2. Share the content with the client however you usually do, and ask for changes.
+3. Edit if needed, then send the final from SendBriefs.
 
 ### Approval deadlines
 
-There's no "auto-approve after N hours of no response" today. Approvers either approve or the brief sits in `pending_approval` indefinitely. If a brief gets stuck, the author can transition it back to `draft` and reassign.
+There's no "auto-approve after N hours". A brief stays in review until someone approves it, requests changes or withdraws it. To see briefs that are running late, use **Due briefs** in the sidebar.
 
-### Approval comments per block
+## Approving many briefs at once
 
-Approvers leave one comment per "request changes" action. There's no inline-per-block comment thread yet. For more granular feedback, use the request-changes note to point at specific blocks ("the revenue table in section 3 looks off").
+On the [Briefs](/app/briefs/#bulk-actions) page, tick the briefs and choose **Approve All**. Each brief is handled on its own. A progress banner shows while a large batch runs, and a pop-up message reports any that couldn't be approved.
 
 ## Handling client edit requests after send
 
 Sometimes a client replies after a brief has shipped: "this number is wrong" or "can you also include X?"
 
-### Option A: send a corrected version manually
+### Option A: send a corrected version
 
-1. Open the brief.
-2. Move it back to `draft` (brief menu → **Move to draft**).
-3. Fix the issue.
-4. Add a clear note in the email body explaining the correction.
-5. Send.
+1. Open the sent brief and edit it in place. Sent briefs stay editable.
+2. Fix the issue.
+3. Click **Send update** (Owners and Managers). It appears once a sent brief has been edited.
 
-The corrected brief is a new send event — recipients get a fresh email, the engagement bar starts over for this send.
-
-> **Heads up:** the brief's history will show the previous `sent` state and the new send. Both versions remain in the audit trail.
+To send the same version again, use **Resend…** instead. Either way the client gets a new email; the one they already received stays in their inbox as it was.
 
 ### Option B: fix it for next period
 
-Lower-friction. Make a note in the brief's comment thread (or your own notes): "Next period: fix the conversion source." Update the binding for next month. Move on.
+Lower-friction. Make a note for next period ("fix the conversion source") and move on.
 
 Most agencies prefer (B) unless the error materially misrepresents the period. Correction sends create more noise than they fix for minor issues.
 
 ## Audit trail
 
-Every state transition on a brief is logged with timestamp + actor:
+Every status change and send on a brief is recorded with who did it and when: submitted, approved, changes requested, withdrawn or unapproved, and sent.
 
-- Created
-- Submitted for approval
-- Approved (with approver identity)
-- Changes requested (with approver note)
-- Sent (with recipient list and timestamp)
-- Reverted to draft (with reason if provided)
+The brief's page shows its **Activity log**, and **Audit history** has the full record. For the whole workspace, the full audit log is under **Activity → Advanced**. See [Activity](/app/activity/).
 
-Open the brief's **History** to see the full chronology. For workspace-wide audit reporting (e.g., compliance reviews), the audit log is accessible to Owners and Admins from the workspace settings.
+## Briefs several people write
 
-## Multi-author briefs
+Several teammates can add to one brief with [Add an update](/flows/add-an-update/). Sections can't be assigned to people, and contributors aren't notified or reminded. With [automatic drafts](/app/clients/#automatic-drafts) on, the teammate you chose for the client gets one Draft ready notice when the draft is made. Let everyone else know yourself when the brief is ready for their part.
 
-Several teammates can add to one brief through **Add to a brief** (see [Multi-contributor briefs](/flows/add-an-update/)). Sections can't be assigned to people yet, and other contributors get no notice or reminder (with [Automatic drafts](/app/clients/#automatic-drafts) on, only the draft owner is told), so let them know yourself when the brief is ready for their part.
-
-Per-section review state (section-level approve / request-changes independent of the brief as a whole) isn't surfaced in the UI in the current preview. Review still happens at the **whole-brief** level: the author submits the entire brief for approval once everyone's contributions are in.
-
-> Earlier versions of this page described a section-status state machine (`to do` / `in progress` / `done` / per-section `approved`). That schema was retired when sections moved into the unified block editor — the legacy section-status enum was dropped. Sections are now just structured blocks. Review their content visually; approve at the brief level.
+Review happens at the **whole-brief** level: once everyone's updates are in, an Owner or Manager, or a Member allowed to submit, submits the brief for review. Updates can't be added while it's in review or has changes requested. Once it's approved or sent, a new update goes into a second draft for the same period instead; see [When updates can be added](/flows/add-an-update/#when-updates-can-be-added).
 
 ## Common gotchas
 
-- **Approval policy is workspace-wide.** You can't yet require approval on some templates and skip it on others. The closest path is to use the brief state machine manually — submit for approval when you want review, send directly when you don't.
-- **The author can't be the approver in practice.** Owners and Admins can technically approve their own briefs, but the audit trail will flag a single-person workflow. For solo workspaces, just leave approvals off rather than performing review theater.
-- **Reverting `sent → draft` doesn't unsend the email.** The brief in your dashboard is back to editable, but the original send is in the recipient's inbox. If you need to address what already went out, send a corrected version (see Option A above).
-- **`changes_requested` keeps the brief editable for the author.** The approver's note appears as an in-app notification + email. You don't need to reset state manually — just edit and resubmit.
+- **A brief in review can't be edited.** Withdraw it to draft, change it, and submit again.
+- **An approved brief is locked too.** Unapprove it to change it; it then needs approval again if approval is required.
+- **Editing a sent brief doesn't change the email already delivered.** Use **Send update** to send the corrected version.
+- **Changes requested keeps the brief editable for the author.** Edit and **Resubmit**; there's no need to move it to draft first.
 
 ## See also
 
-- [The brief page → Status and actions](/app/brief-page/#status-and-actions) — the underlying transitions
-- [Notifications](/app/notifications/) — how approval notifications get delivered
+- [The brief page → Status and actions](/app/brief-page/#status-and-actions) — the buttons for each status
+- [Settings → Approvals](/settings/approvals/) — approval rules
+- [Team notifications](/emails/team-notifications/) — how approval notifications are delivered
 - [Monthly client reporting workflow](/flows/monthly-reporting/) — fitting approval into the cycle

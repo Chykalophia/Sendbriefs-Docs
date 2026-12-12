@@ -1,6 +1,6 @@
 ---
 title: Send your first brief
-description: Use Add to a brief to contribute, fill in the four sections, submit through approval, send. About 15 minutes the first time. Two minutes the second time.
+description: Start the brief from New brief, fill in the template's sections, submit for review if needed, send. About 15 minutes the first time. Two minutes the second time.
 sidebar:
   order: 5
 ---
@@ -9,44 +9,33 @@ import Placeholder from '../../../components/Placeholder.astro';
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Click <strong>Add to a brief</strong> in the sidebar, pick a client, fill in the template's sections, send. The brief lands in your client's inbox and in their hosted portal. About 15 minutes the first time.
+Click <strong>New brief</strong> in the sidebar, pick a client, fill in the template's sections, send. The brief lands in your client's inbox and in their hosted portal. About 15 minutes the first time.
 </aside>
 
 ## The mental model
 
 A brief in SendBriefs is built around three ideas:
 
-1. **A client and a period.** Briefs belong to a specific client over a specific reporting period (last month, last week, etc.). The "Add to a brief" flow resolves which draft brief is the right one to contribute to.
+1. **A client and a period.** Briefs belong to a specific client over a specific reporting period (last month, last week, etc.). For a recurring brief, SendBriefs works out the period from the client's template and cadence, unless the template asks you to pick it.
 2. **Sections defined by the template.** A brief is organized into named sections. The starter templates ship with **Done / In Progress / To Do / Additional Notes** — but templates can rename, restyle, and rearrange them freely. The four defaults are a starting point, not a hard rule.
 3. **Blocks inside sections.** Each section is a stack of blocks (text, headings, metrics, tables, callouts, images, charts). The editor's `/` slash-menu adds blocks.
 
 Each brief moves through a state machine: `draft → pending_approval → approved → sent`, with `changes_requested` as a side path.
 
-## Step 1: Click "Add to a brief"
+## Step 1: Click "New brief"
 
-In the left sidebar, under **REPORTS**, click **Add to a brief**. You'll land at `/reports/update`.
-
-<Placeholder type="screenshot" caption="The Add to a brief landing page — client picker on the left, recent clients listed" />
+In the left sidebar, under **BRIEFS**, click **New brief**.
 
 ## Step 2: Pick the client
 
-If you arrived from a client page, the client is pre-selected. Otherwise, pick from the client list.
+**Who's this brief for?** shows the clients that have a brief due, most urgent first. Click the client's tile, or search for the client by name.
 
-Once a client is selected, SendBriefs picks the right brief for you. Four possible outcomes:
+SendBriefs creates the draft for the current period and opens it in the editor. If a draft for that period already exists, you're taken to it instead.
 
-### If a draft exists for the current period
-You land directly in the composer with an "Adding to: [brief title]" line.
+- To write a brief for a different period, click **Other…** on the tile, pick the period and click **Create draft**.
+- For a brief outside the client's schedule, use **Start a one-off brief**.
 
-### If no draft exists yet
-And the client has a configured template + cadence — SendBriefs creates a new draft brief for the period and drops you in.
-
-### If the period brief has already been sent or approved
-You'll see a chooser offering three options: reopen the sent brief, start the next period's brief, or cancel.
-
-### If the client isn't on the Living period flow
-This happens when the client has no template set, contributions are disabled, or the cadence isn't recurring. You'll see a chooser to start a one-off brief or pick a template.
-
-For your first time, "start the next period's brief" is the common path if you haven't built one for this client before.
+See [New brief](/app/new-brief/) for every option. Teammates who only add their part to a brief use [Add an update](/flows/add-an-update/) instead.
 
 ## Step 3: Fill in the sections
 
@@ -81,16 +70,16 @@ What to check:
 - **Does the branding match expectations?** Logo and accent colors.
 - **Does the period header read correctly?**
 
-## Step 5: Submit for approval (if your workspace requires it)
+## Step 5: Submit for review (if your workspace requires it)
 
-If your workspace requires approvals, click **Submit for approval**. The brief moves to `pending_approval` and assigned approvers get a `report_submitted` notification.
+If approval is required, click **Submit for review**. The brief is locked while it's in review, and the approvers get a notification. By default, Owners and Managers can submit and approve.
 
-Approvers can:
+Reviewers can:
 
-- **Approve** — brief moves to `approved`. From here, you (or the approver) can send it.
-- **Request changes** — brief moves to `changes_requested` with a note for the author. You fix and resubmit.
+- **Approve**: the brief is approved, and can be sent.
+- **Request changes**: the brief comes back to you with a note. Fix it and **Resubmit**.
 
-If approvals aren't required in your workspace, you'll see the **Send** option directly.
+If approval isn't required, you'll see **Send** directly. See [Edits & approvals](/flows/edits-and-approvals/).
 
 ## Step 6: Sanity-check before sending
 
@@ -115,7 +104,7 @@ When the preview looks right:
 
 The brief moves to `sent`. You'll see a confirmation, and the brief appears in the **Sent** tab on the Reports list.
 
-> For recurring monthly briefs, scheduling lives at **Settings → Reports → Scheduling**, not on the individual brief. See [Monthly client reporting](/flows/monthly-reporting/) for the full schedule-and-forget workflow.
+> For recurring monthly briefs, scheduling lives at [Settings → Scheduling](/settings/scheduling/), not on the individual brief. See [Monthly client reporting](/flows/monthly-reporting/) for the full schedule-and-forget workflow.
 
 ## Step 8: Watch delivery
 

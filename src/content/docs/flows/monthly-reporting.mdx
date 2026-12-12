@@ -26,8 +26,8 @@ Without SendBriefs, the typical monthly cycle:
 
 After the initial setup, the cycle:
 
-1. **Friday before send day**: open the queued briefs for the upcoming send. Skim each preview. Approve or flag for edits. ~10 minutes for a roster of 20 clients.
-2. **Send day**: briefs go out on schedule. The engagement bar fills in as recipients open and click.
+1. **Friday before send day**: open the drafts for the upcoming send. Skim each preview. Approve or flag for edits. ~10 minutes for a roster of 20 clients.
+2. **Send day**: send the batch from the Briefs page. Nothing sends on its own. The engagement bar fills in as recipients open and click.
 3. **Through the week**: respond to actual client questions about the *content* — not the formatting.
 
 If you do this for a year: ~60 hours of active reporting work instead of 480. The reclaimed time goes to client strategy, new business, or — radically — taking Fridays off.
@@ -46,9 +46,9 @@ The template remembers the block structure, cadence (set this to `monthly`), and
 
 For each client:
 
-1. Click **Add to a brief** in the sidebar (or `/reports/update`).
-2. Pick the client.
-3. SendBriefs resolves the current-period target. If the client is wired to your house template + monthly cadence, it lands you in a draft brief for the period.
+1. Click **New brief** in the sidebar.
+2. Click the client's tile under **Who's this brief for?**, or search for the client.
+3. If the client uses your house template with a monthly cadence, SendBriefs creates this month's draft, or opens it if it already exists, in the editor. If the client is already up to date for this period, the tile opens the full New brief page instead. See [New brief](/app/new-brief/).
 4. Fill in the sections the template defines (the default starter has Done / In Progress / To Do / Additional Notes; your template may have customized them).
 5. The brief saves as it goes.
 
@@ -56,11 +56,14 @@ You now have a draft brief per client, all using the same template structure.
 
 ### Move briefs to the recurring cycle
 
-Recurring schedules live at **Settings → Reports → Scheduling**. Each schedule is per-client + frequency + time-of-day:
+Recurring schedules live at **Settings → Scheduling**. Each schedule is per-client + template + frequency + time-of-day:
 
+- **Template**: pick your house template. A schedule without one shows **No template**.
 - **Frequency**: `daily`, `weekly`, or `monthly` (template-level cadences like biweekly / quarterly aren't supported by the scheduler today).
 - **Time of day**: pick a time in the client's time zone.
-- **Approval policy**: optional. If your workspace requires approvals, the brief will move to `pending_approval` ahead of the scheduled send.
+- **Auto-generate a draft each period**: on, a blank draft is made every period; off, the draft is made when the first update arrives.
+
+A schedule never sends a brief. Someone sends each one, after approval if approval is required. See [Scheduling](/settings/scheduling/).
 
 You can also trigger a one-off run of a scheduled report from the Scheduling page without affecting the recurring cadence.
 
@@ -68,7 +71,7 @@ You can also trigger a one-off run of a scheduled report from the Scheduling pag
 
 ### Friday before send week: review
 
-The previous month's data is now available. Open **Reports** and look at the briefs scheduled for the upcoming Monday.
+The previous month's data is now available. Open **Briefs** and look at the drafts for the upcoming send.
 
 For each:
 
@@ -76,13 +79,13 @@ For each:
 2. Skim the numbers. Anything that looks wildly off (10× anomaly, missing data warning)?
 3. If something looks wrong: open the underlying data, decide if it's a real issue or a binding glitch.
 4. If something is genuinely interesting (a record high or low, a campaign that worked): add a one-line commentary to the prose block.
-5. Approve (if your workspace requires approval), or just leave it scheduled.
+5. Approve it if approval is required. Otherwise leave it as a draft, ready to send.
 
 For 20 clients, this takes about 10 minutes. The whole point is that *most* months are routine — the data is right and the brief reads itself.
 
-### Send day: ignore everything (almost)
+### Send day: send the batch
 
-Briefs send automatically on their scheduled time. You'll see `report_sent` notifications (in-app, plus email if you've left email on for that event) as each one ships.
+A schedule never sends a brief, so send day takes one step. On the [Briefs](/app/briefs/#bulk-actions) page, tick the briefs that are ready and choose **Send**, or send each one from its page. A progress banner shows while the batch runs.
 
 If a brief fails to send (integration broken, data block returned an error), you'll see a notification immediately. Reconnect the integration in **Settings → Integrations** and the next render will catch up.
 
