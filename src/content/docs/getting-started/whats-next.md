@@ -72,6 +72,7 @@ You can change this per event type from **Settings → Delivery → Notification
 | `report_rejected` | A brief you authored had changes requested. |
 | `report_sent` | A brief you authored was emailed to the client. |
 | `member_joined` | A new teammate joined the workspace. |
+| `draft_ready` | An automatic draft you own is ready to fill in. |
 
 (The app also has `section_assigned`, `section_reminder`, `section_comment` and `mention` types, but nothing sends them in the current preview, so they don't show in the settings list. SendBriefs doesn't remind contributors about a deadline: the **Due briefs** list and the Home dashboard show what's due soon or overdue.)
 
