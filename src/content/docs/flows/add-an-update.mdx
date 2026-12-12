@@ -11,7 +11,8 @@ sidebar:
   SendBriefs finds that client's brief for the current period, or starts it. The{' '}
   <strong>Team contribution mode</strong> decides what they see of everyone else's work: the section
   headings only, the whole brief read-only, or the full editor. Updates can only be added while the
-  brief is a draft.
+  brief is a draft; once this period's brief is approved or sent, a new update starts a second draft
+  for the same period.
 </aside>
 
 ## What this flow is for
@@ -39,8 +40,8 @@ The full page asks for a client if none is picked yet.
 
 When you pick a client, SendBriefs works out the brief for the current period from the client's template and cadence, in your workspace's time zone:
 
-- **This period's brief is open**: your update goes into it. **Adding to** shows its title.
-- **There's no open brief for this period**: SendBriefs creates a draft for the period and adds to it. A brief that has already been sent is never reopened.
+- **This period's brief is open** (a draft, in review or with changes requested): it's the brief **Adding to** points at. A draft takes your update; one in review or with changes requested refuses it until it's back to draft; see [When updates can be added](#when-updates-can-be-added).
+- **There's no open brief for this period**: SendBriefs creates a draft for the period and adds to it. An approved or sent brief doesn't count as open, so if this period's brief is already approved or sent, your update goes into a second draft for the same period, and the approved or sent brief is left as it was.
 - **The client has other open briefs**, for example last period's that was never sent: a period selector lets you switch to one of them.
 - **The client can't take updates**: you get the [New brief](/app/new-brief/) choices instead (a recurring brief or a one-off). This happens when the client has no template and the workspace has no default template, when the template has contributions turned off, or when its cadence isn't weekly, biweekly, monthly or quarterly.
 
@@ -48,15 +49,15 @@ When you pick a client, SendBriefs works out the brief for the current period fr
 
 The mode decides what a contributor sees of the rest of the brief, and whether they can change it.
 
-| Mode                      | The contributor sees                                                                   | The contributor can                         |
-| ------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
-| **Append — no context**   | The brief's section headings and any blocks the template locks. Not what others wrote. | Add updates under any section.              |
-| **Append — with context** | The whole brief, read-only.                                                            | Add updates under any section.              |
-| **Collaborative**         | The whole brief, in the full [brief editor](/app/brief-editor/).                       | Edit, move or delete anything in the brief. |
+| Mode                      | The contributor sees                                                              | The contributor can                         |
+| ------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Append — no context**   | The brief's sections to file under, and their own updates. Not what others wrote. | Add updates under any section.              |
+| **Append — with context** | The whole brief, read-only.                                                       | Add updates under any section.              |
+| **Collaborative**         | The whole brief, in the full [brief editor](/app/brief-editor/).                  | Edit, move or delete anything in the brief. |
 
 In both append modes, nobody can change what someone else wrote. Sections aren't assigned to people: any contributor can file an update under any section.
 
-**Append — no context** is the default. It keeps contributors from being swayed by each other's notes. **Append — with context** suits work that builds on other sections. **Collaborative** suits a small team, or one lead editor who pulls everything together.
+**Append — no context** is the default. It keeps contributors from being swayed by each other's notes. It only changes what the **Add an update** page shows: **View the brief** still opens the whole brief in the editor. **Append — with context** suits work that builds on other sections. **Collaborative** suits a small team, or one lead editor who pulls everything together.
 
 ### Where the mode is set, and which one wins
 
@@ -72,11 +73,11 @@ If none is set, the mode is **Append — no context**. The mode is read each tim
 
 In the two append modes, the full page shows:
 
-- **Adding to**, with the brief's title, its period and status, and **View the brief**.
+- **Adding to**, with the brief's title and status, and **View the brief**. When the client has more than one open brief, a period selector takes the title's place, so you see the period you're adding to and can switch.
 - The template's sections, with any **contributor prompt** the template gives a section, as a hint of what belongs there.
 - A box to write the update, with **File under** to pick its section. **General** is the default, for anything not tied to a section.
 - **Confirm & add another** saves the update and clears the box for the next one. The arrow beside it offers **Confirm & return** (pick another client) and **Confirm & done**.
-- **Your updates so far** (no context) or **The brief so far** (with context) underneath.
+- Your own updates so far (no context) or the whole brief so far (with context) underneath.
 
 Each update is saved when you confirm it. Contributors don't submit the brief: that's the next step for an Owner or Manager.
 
@@ -92,25 +93,30 @@ To see what's running late, use **Due briefs** in the sidebar, the Home dashboar
 
 ## When updates can be added
 
-Updates go into a brief only while it is a **Draft**. Once it is submitted for review or approved, it is locked, and new updates are refused until it goes back to draft:
+Updates go into a brief only while it is a **Draft**. What happens to an update depends on where this period's brief stands:
 
-- **In review**: whoever is working on it can **Withdraw** it to draft.
-- **Changes requested**: **Move to draft**. The author can still fix it in the editor and **Resubmit** without it.
-- **Approved**: an Owner or Manager can **Unapprove** it, which returns it to draft.
+| The brief is          | Your update                                                                                                                       | To add it to this brief                                                                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **In review**         | Is refused: "This brief is locked for review — your text is safe." Your text stays in the box.                                    | Whoever is working on it can **Withdraw** it to draft. Then add the update.                                                                                                                              |
+| **Changes requested** | Is refused the same way.                                                                                                          | **Move to draft**, then add the update.                                                                                                                                                                  |
+| **Approved**          | Goes into a **second draft for the same period**. The approved brief doesn't change, and it's what gets sent unless someone acts. | Before anyone adds the update, an Owner or Manager, or a Member who approved their own brief, **Unapprove**s it, which returns it to draft.                                                              |
+| **Sent**              | Goes into a **second draft for the same period**. What the client received doesn't change.                                        | A sent brief never goes back to draft. To send a correction, edit the sent brief and use **Send update**; see [Edits & approvals](/flows/edits-and-approvals/#handling-client-edit-requests-after-send). |
 
-A sent brief never goes back to draft. The next update starts the next brief.
+A second draft is a separate brief: nothing in it reaches the client until someone sends it, and it shows on the [Briefs](/app/briefs/) page beside the first. If one was made by mistake, copy the update into the right brief, then remove the extra draft with **Delete** in its row menu on the Briefs page.
 
 ## Multi-contributor briefs and approvals
 
-If your workspace or the template requires approval before sending, the cycle is:
+If approval is required before sending, by the workspace, the template or an [approval flow](/settings/approvals/#approval-flows), the cycle is:
 
 1. Each contributor adds their updates while the brief is a draft.
 2. An Owner or Manager reviews the assembled brief and makes the final edits.
 3. They click **Submit for review**. The brief is locked, and the approvers get a notification.
-4. A reviewer approves it, or requests changes.
+4. An Owner or Manager approves it, or requests changes.
 5. Once approved, an Owner or Manager sends it.
 
-By default, Members add updates but can't submit, approve or send. An Owner or Manager can let a member do those for their own briefs with [brief permissions](/app/team/#brief-permissions). Because the brief is locked in review, what the reviewer approves is what goes out. See [Edits & approvals](/flows/edits-and-approvals/).
+Updates added after step 3 don't go into the brief: see [When updates can be added](#when-updates-can-be-added). Tell contributors when you submit, so a late update doesn't end up in a second draft.
+
+By default, Members add updates but can't submit, approve or send. With [brief permissions](/app/team/#brief-permissions), an Owner or Manager can let a member submit any brief for review, and approve or send briefs the member created. A member never approves a brief that's in review. Because the brief is locked in review, what the reviewer approves is what goes out. See [Edits & approvals](/flows/edits-and-approvals/).
 
 ## Common gotchas
 

@@ -18,7 +18,7 @@ A template is the blueprint for a client's briefs. It holds:
 
 - The sections and blocks, in the order you set.
 - The **title** pattern, for example `{client.name} — {brief.period}`.
-- The **cadence**: daily, weekly, biweekly, monthly, quarterly, milestone, one-off or custom. Only weekly, biweekly, monthly and quarterly templates can take [updates from teammates](/flows/add-an-update/). The [schedule](/settings/scheduling/) that makes briefs on a timetable is set separately, and runs daily, weekly or monthly.
+- The **cadence**: weekly, biweekly, monthly, quarterly, milestone, ad hoc or custom. **Daily** is listed too, but SendBriefs won't save it. Only weekly, biweekly, monthly and quarterly templates can take [updates from teammates](/flows/add-an-update/). The [schedule](/settings/scheduling/) that makes briefs on a timetable is set separately, and runs daily, weekly or monthly.
 - Whether briefs made from it need **approval**, and the team contribution settings.
 
 What a template does NOT hold:
@@ -31,7 +31,7 @@ See [Templates](/settings/templates/) for every setting.
 
 ## How to make one
 
-- **From a brief that worked well**: open it in the editor and choose **Save as template** from **⋯ More actions**. Give it a clear name: "Monthly performance — Studio house style" beats "Template 3." The template copies the brief's blocks as they are, text included, so remove anything client-specific afterwards.
+- **From a brief that worked well**: open it in the editor and choose **Save as template** from **⋯ More actions**. Give it a clear name: "Monthly performance — Studio house style" beats "Template 3." The template copies the brief's blocks as they are, text included, so remove anything client-specific afterwards. A saved template starts with the **Ad hoc** cadence: set it to weekly, biweekly, monthly or quarterly before you use it for recurring briefs, or it can't take updates from teammates.
 - **From scratch**: **Settings → Templates → New template**, then **Start from the gallery** or **Blank template**.
 
 ## Building a good template
@@ -65,7 +65,7 @@ Sections give everyone a place to put their part:
 1. Open **Settings → Templates** and **Edit** your template.
 2. Add a **Section** block from the **Blocks** panel for each part of the brief, and type its title in the section header.
 3. Click **Block settings** on a section to set an optional **Client-facing title** (shown in the email and portal instead of the editor title) and a **Contributor prompt** (a hint shown to teammates adding an update to that section).
-4. Under **More… → Team contributions**, check **Allow team contributions to this template's briefs** is on, and pick the **Contribution mode** and **Section layout**.
+4. Under **More… → Team contributions**, check **Allow team contributions to this template's briefs** is on, and pick the **Contribution mode** and **Section layout**. Click **Save**: the **More…** settings don't save on their own.
 
 Sections can't be assigned to teammates, and contributors aren't notified or reminded. With [automatic drafts](/app/clients/#automatic-drafts) on, the teammate you chose for the client gets one Draft ready notice when the draft is made. Tell everyone else yourself; they add their part with [Add an update](/flows/add-an-update/).
 
@@ -73,13 +73,13 @@ Sections can't be assigned to teammates, and contributors aren't notified or rem
 
 The template is shared. Each client's numbers come from the data sources linked to that client, so one client's numbers never land in another's brief.
 
-The first time you use a template for a new client, check the data fields in the brief: a field with no value at send time shows as "—", and a template can mark fields as required so the brief can't be sent without them. **Data fields** in the template editor sets which fields are required, and their fallbacks; a client's settings can override them.
+The first time you use a template for a new client, check the data fields in the brief: a field with no value at send time shows as "—", and a template can mark fields as required so the brief can't be sent without them. **Data fields** in the template editor set which fields are required, and their fallbacks; a client's settings can override them.
 
-If a client doesn't have a source connected yet, either connect it and **Sync**, type the numbers in, or remove the block from that client's brief (the template is unaffected).
+If a client doesn't have a source connected yet, either connect it and **Sync**, type the numbers in, or delete the field from that client's brief, and the block too if it holds nothing else (the template is unaffected).
 
 ## Editing a template later
 
-Open **Settings → Templates**, and click **Edit** on the template. Changes save on their own.
+Open **Settings → Templates**, and click **Edit** on the template. Changes save on their own, except the **More…** settings, which need **Save**.
 
 **Important:** edits to a template don't change briefs already made from it, and never what a client already received. Briefs created after the edit get the new structure.
 

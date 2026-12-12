@@ -8,10 +8,10 @@ sidebar:
 <aside class="sb-tldr">
   <p class="sb-tldr-label">TL;DR</p>
   Internal approval is built in: a brief goes <strong>Draft → In review → Approved → Sent</strong>,
-  with <strong>Changes requested</strong> as a side path. Owners and Managers review by default, and
-  approval can be required for the whole workspace, a role, a client, a person or a template. Use
-  approvals only where they're worth the friction: major accounts, high-stakes data, new client
-  relationships.
+  with <strong>Changes requested</strong> as a side path. Owners and Managers review, and approval
+  can be required for the whole workspace, a role, a client or a template. Approval flows can take
+  the right to approve or send away from people; they can't give it to a Member. Use approvals only
+  where they're worth the friction: major accounts, high-stakes data, new client relationships.
 </aside>
 
 ## When approvals are worth the friction
@@ -36,14 +36,14 @@ Draft ───► In review ───► Approved ───► Sent
        Changes requested
 ```
 
-When approval isn't required, a brief can go straight from Draft to Sent.
+**In review** is shown as **Pending approval** on the brief's page and **Pending** on the Briefs page. When approval isn't required, a brief can go straight from Draft to Sent.
 
 ### Turning approval on
 
 Approval is set in [Settings → Approvals](/settings/approvals/):
 
 - **Require approval before sending any brief** turns it on for the whole workspace.
-- **New Approval Flow** adds a rule for a role, a client or a person, with **Off**, **On** or **Enforced**, and who **Can Approve Reports** and **Can Send Reports**.
+- **New Approval Flow** adds a rule for the whole workspace (**Workspace Default**), a role or a client with **Off**, **On** or **Enforced**, and ticks for **Can Approve Reports** and **Can Send Reports**. Those ticks only take rights away: unticked, they stop people the flow covers from approving or sending. Ticked, they give nobody a right their role or brief permissions don't already give.
 - A [template](/settings/templates/#settings-strip) can also require approval for every brief made from it.
 
 The most specific rule wins, except that an **Enforced** workspace rule beats everything. See [Which rule wins](/settings/approvals/#which-rule-wins).
@@ -52,7 +52,7 @@ The most specific rule wins, except that an **Enforced** workspace rule beats ev
 
 When a brief is ready, click **Submit for review**. The brief is locked while it's in review, so what the reviewer approves is what goes out, and the approvers get a [notification](/emails/team-notifications/).
 
-By default only Owners and Managers can submit. A Member can be allowed to with [brief permissions](/app/team/#brief-permissions). Members can always add their part with [Add an update](/flows/add-an-update/) while the brief is a draft.
+By default only Owners and Managers can submit. A Member can be allowed to submit any brief with [brief permissions](/app/team/#brief-permissions). While the brief is a draft, Members add their part with [Add an update](/flows/add-an-update/), where the client's template takes updates from teammates.
 
 ### Reviewing
 
@@ -64,19 +64,19 @@ A reviewer can act from the brief's page (**Approve**, **Request changes**), or 
 
 ### Who can approve
 
-| Role        | Can approve?                                                                                                                         |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Owner**   | Yes                                                                                                                                  |
-| **Manager** | Yes                                                                                                                                  |
-| **Member**  | No, unless an approval flow lets them, or their [brief permissions](/app/team/#brief-permissions) let them approve their own briefs. |
+| Role        | Can approve a brief in review?                                                                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**   | Yes, unless an approval flow that covers them has **Can Approve Reports** unticked.                                                                                                          |
+| **Manager** | Yes, unless an approval flow that covers them has **Can Approve Reports** unticked.                                                                                                          |
+| **Member**  | No. With [brief permissions](/app/team/#brief-permissions), a Member can approve a brief they created themselves, from draft, without a review. An approval flow can't let a Member approve. |
 
-To have a particular person approve a particular client's briefs, add a **Client-Specific** or **User-Specific** approval flow.
+To keep someone from approving or sending a client's briefs, add a **Client-Specific** or **Role-Based** flow with the box unticked. There's no way today to have one particular person approve a particular client's briefs: a Client-Specific flow applies to everyone who works on that client. **User-Specific** appears as a scope, but its person list is empty, so it can't be used yet.
 
 ### Moving back to draft
 
 - **Withdraw** takes a brief out of review. Anyone working on it can, Members included.
 - **Move to draft** after changes were requested.
-- **Unapprove** returns an approved brief to draft (Owners and Managers).
+- **Unapprove** returns an approved brief to draft (Owners and Managers, and a Member allowed to approve their own briefs, for those).
 
 Each change is recorded in the brief's history. A **sent** brief never goes back to draft; see [Handling client edit requests after send](#handling-client-edit-requests-after-send).
 
@@ -100,7 +100,7 @@ There's no "auto-approve after N hours". A brief stays in review until someone a
 
 ## Approving many briefs at once
 
-On the [Briefs](/app/briefs/#bulk-actions) page, tick the briefs and choose **Approve All**. Each brief is handled on its own, and a banner reports any that couldn't be approved.
+On the [Briefs](/app/briefs/#bulk-actions) page, tick the briefs and choose **Approve All**. Each brief is handled on its own. A progress banner shows while a large batch runs, and a pop-up message reports any that couldn't be approved.
 
 ## Handling client edit requests after send
 
@@ -112,7 +112,7 @@ Sometimes a client replies after a brief has shipped: "this number is wrong" or 
 2. Fix the issue.
 3. Click **Send update** (Owners and Managers). It appears once a sent brief has been edited.
 
-To send the same version again, use **Resend…** instead. Both versions stay in the brief's history.
+To send the same version again, use **Resend…** instead. Either way the client gets a new email; the one they already received stays in their inbox as it was.
 
 ### Option B: fix it for next period
 
@@ -130,7 +130,7 @@ The brief's page shows its **Activity log**, and **Audit history** has the full 
 
 Several teammates can add to one brief with [Add an update](/flows/add-an-update/). Sections can't be assigned to people, and contributors aren't notified or reminded. With [automatic drafts](/app/clients/#automatic-drafts) on, the teammate you chose for the client gets one Draft ready notice when the draft is made. Let everyone else know yourself when the brief is ready for their part.
 
-Review happens at the **whole-brief** level: once everyone's updates are in, an Owner or Manager submits the brief for review. Updates can't be added while it's in review or approved.
+Review happens at the **whole-brief** level: once everyone's updates are in, an Owner or Manager, or a Member allowed to submit, submits the brief for review. Updates can't be added while it's in review or has changes requested. Once it's approved or sent, a new update goes into a second draft for the same period instead; see [When updates can be added](/flows/add-an-update/#when-updates-can-be-added).
 
 ## Common gotchas
 
