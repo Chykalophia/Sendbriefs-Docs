@@ -22,7 +22,7 @@ Templates remember:
 
 - The block structure (text, metrics, charts, callouts, etc.).
 - The default cadence (daily, weekly, biweekly, monthly, quarterly, milestone, ad-hoc, or custom).
-- The sections, status defaults, and assignment defaults.
+- The sections and their status defaults.
 
 What templates *don't* lock in: the specific data values (those re-resolve each period) or the client (you pick that when you create a new brief from the template).
 
@@ -71,10 +71,9 @@ You can change this per event type from **Settings → Delivery → Notification
 | `report_approved` | A brief you authored was approved. |
 | `report_rejected` | A brief you authored had changes requested. |
 | `report_sent` | A brief you authored was emailed to the client. |
-| `section_reminder` | An assigned section is incomplete near the deadline. |
 | `member_joined` | A new teammate joined the workspace. |
 
-(There are a few more entries in the preference list — `section_assigned`, `section_comment`, `mention` — but their producers aren't wired in the current preview, so toggling them has no effect yet.)
+(The app also has `section_assigned`, `section_reminder`, `section_comment` and `mention` types, but nothing sends them in the current preview, so they don't show in the settings list. SendBriefs doesn't remind contributors about a deadline: the **Due briefs** list and the Home dashboard show what's due soon or overdue.)
 
 For each event, you have separate in-app and email toggles plus a **Test** button. Tune aggressively — silence what you don't need.
 
