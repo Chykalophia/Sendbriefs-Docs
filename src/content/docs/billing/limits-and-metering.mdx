@@ -7,7 +7,7 @@ sidebar:
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Plans are priced by <strong>active clients</strong>: Studio includes 5, Agency 25 and Agency Pro 75, and each extra active client is <strong>$14 a month</strong> on every plan. Team members are unlimited. SendBriefs also counts users and reports sent this month, which you see on the Billing tab. The trial holds you to 10 active clients.
+Plans are priced by <strong>active clients</strong>: Studio includes 5, Agency 25 and Agency Pro 75, and each extra active client is <strong>$14 a month</strong> on Studio, Agency and Agency Pro. Team members are unlimited. SendBriefs also counts users and reports sent this month, which you see on the Billing tab. The trial holds you to 10 active clients; more are added as inactive.
 </aside>
 
 ## What's counted
@@ -31,9 +31,9 @@ This is the number your plan is priced on:
 | Studio | 5 | $14 a month |
 | Agency | 25 | $14 a month |
 | Agency Pro | 75 | $14 a month |
-| Trial | 10 | Not available: pick a plan to add more |
+| Trial | 10 | Not available: more clients are added as inactive |
 
-On a yearly plan an extra active client is $140 a year, and the count billed for the year doesn't go down mid-term.
+On a yearly plan an extra active client is $140 a year. The extra clients billed for the year are the most you had active at once, so the count doesn't go down mid-term when you set clients inactive.
 
 ### Reports sent this month
 Count of briefs that reached the `sent` state during the current calendar month.
@@ -45,10 +45,10 @@ Count of briefs that reached the `sent` state during the current calendar month.
 
 Team members are unlimited on every plan, so invites are never refused for plan reasons. For active clients:
 
-- **On a paid plan:** you can go past the included count. Each active client beyond it is billed at $14 a month on your subscription. To stop paying for one, set it to inactive or archive it.
-- **On the trial:** adding an 11th active client is refused with a prompt and an **Upgrade** button.
+- **On a paid plan:** you can go past the included count. Each active client beyond it is billed at $14 a month on your subscription. To stop paying for one on a monthly plan, set it to inactive or archive it.
+- **On the trial:** an 11th client is added as **Inactive**, and setting an inactive client back to Active is held the same way until you pick a plan.
 
-## When you can't downgrade
+## Moving to a smaller plan
 
 Moving to a smaller plan doesn't remove clients: active clients beyond the new plan's included count are billed at $14 a month each. Example: on Agency with 12 active clients, moving to Studio (5 included) bills 7 extra clients, $98 a month on top of $59. Set clients to inactive first if you don't want that.
 
@@ -86,8 +86,8 @@ To resume: **Settings → Billing → Choose a plan** and complete Stripe Checko
 
 ## Common gotchas
 
-- **Only Active clients count.** Set a paused client to inactive and it stops counting toward your plan and stops costing $14 a month.
-- **Resends DO count.** If you're at the monthly limit, a quick "resend with correction" still consumes one send. (Test sends — the Email Layout "Email myself" preview — don't count.)
+- **Only Active clients count.** Set a paused client to inactive and it stops counting toward your plan. On a monthly plan it stops costing $14 a month; on a yearly plan the year's count stays at its highest.
+- **Resends DO count.** A "resend with correction" adds one to the monthly reports-sent counter. Briefs are unlimited, so the counter never stops a send. (Test sends — the Email Layout "Email myself" preview — don't count.)
 - **Add-ons you bought stay billable after a plan change.** White-label or Custom domain bought as an add-on keeps billing until you cancel it in the Stripe Customer Portal, even on a plan that includes it.
 - **The monthly send counter resets on calendar month boundaries**, not subscription anniversaries. A workspace that started its subscription on the 15th still resets the send counter on the 1st.
 
