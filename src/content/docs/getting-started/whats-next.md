@@ -83,11 +83,11 @@ For each event, you have separate in-app and email toggles plus a **Test** butto
 
 The whole point of SendBriefs is to stop assembling the same brief by hand every month.
 
-Recurring schedules live at **Settings → Reports → Scheduling**. Each schedule is per-client + frequency (daily / weekly / monthly) + time-of-day. Once configured, the scheduler creates a draft brief on the cadence, routes it through your approval workflow (if enabled), and emails it on the scheduled day.
+Recurring schedules live at **Settings → Scheduling**. Each schedule is per-client + frequency (daily / weekly / monthly) + time-of-day. Once configured, the scheduler creates a draft brief on the cadence, routes it through your approval workflow (if enabled), and emails it on the scheduled day.
 
 You get notified at each step so you can catch issues, but you're not the bottleneck for the standard path.
 
-> **Frequency vs template cadence.** A template can have a cadence of `biweekly`, `quarterly`, `milestone`, etc., but the scheduler today only supports `daily`, `weekly`, and `monthly`. For other cadences, you create each period's brief manually via **Add to a brief**.
+> **Frequency vs template cadence.** A template can have a cadence of `biweekly`, `quarterly`, `milestone`, etc., but the scheduler today only supports `daily`, `weekly`, and `monthly`. For other cadences, you create each period's brief from **New brief**.
 
 Full guide: [Monthly client reporting workflow →](/flows/monthly-reporting/)
 

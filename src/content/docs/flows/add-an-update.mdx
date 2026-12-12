@@ -1,131 +1,126 @@
 ---
 title: Multi-contributor briefs (Add an update)
-description: How teammates contribute to a living brief without stepping on each other's edits — the three contribution modes, the resolver, and the disambiguation screen.
+description: How several teammates add to one client's brief for the period, what each of them sees, and how that fits with approvals.
 sidebar:
   order: 6
 ---
 
-import Placeholder from '../../../components/Placeholder.astro';
-
 <aside class="sb-tldr">
-<p class="sb-tldr-label">TL;DR</p>
-Click <strong>Add to a brief</strong> in the sidebar. Pick a client. SendBriefs finds the current-period draft and drops you in — or, if there isn't one, offers to start the next period's brief. Three contribution modes control how much of the brief other contributors can see (<strong>blind</strong> / <strong>read-only context</strong> / <strong>full editing</strong>).
+  <p class="sb-tldr-label">TL;DR</p>
+  Each teammate opens <strong>Add an update</strong>, picks the client and adds their part.
+  SendBriefs finds that client's brief for the current period, or starts it. The{' '}
+  <strong>Team contribution mode</strong> decides what they see of everyone else's work: the section
+  headings only, the whole brief read-only, or the full editor. Updates can only be added while the
+  brief is a draft.
 </aside>
 
 ## What this flow is for
 
-The "Add to a brief" flow (route: `/reports/update`; internally called "Add an update") is built for the **living brief** workflow:
+**Add an update** is built for a brief that several people write over the period:
 
-- A draft brief exists for the client's current period.
-- Multiple teammates each own a piece of the brief — analytics, strategy, copy, account commentary.
-- Each contributor lands in the editor without having to find the right report from a list.
-- The brief author reviews the assembled contributions and ships when ready.
+- The client has a recurring template (weekly, biweekly, monthly or quarterly).
+- Several teammates each add what they did: analytics, strategy, design, account notes.
+- Nobody has to find the right brief in a list. SendBriefs picks it.
+- An Owner or Manager reads the assembled brief, tidies it and sends it, or submits it for review.
 
-It's not the only way to write a brief — you can always start one from `/reports` directly — but it's the fastest path when the brief is recurring and the work is split.
+For a brief that only you write, or one outside the schedule, use [New brief](/app/new-brief/) instead.
 
-## The resolver
+## Where to start
 
-When you click **Add to a brief** and pick a client, SendBriefs figures out the right brief to drop you into. Four possible outcomes:
+There are three ways in:
 
-### If a draft exists for the current period
-You land directly in the editor. The page shows "Adding to: [brief title]" so it's clear what you're contributing to.
+- The round **pencil button** at the bottom right of every page opens a small panel for a quick note. See [Add an update](/app/add-an-update/).
+- **Add an update** on a draft brief's page opens the full page for that brief.
+- In [search](/app/search-and-help/), choose **Add an update** for a client.
 
-### If no draft exists yet (but the client has a template + cadence)
-SendBriefs creates a new draft brief for the period and drops you in.
+The full page asks for a client if none is picked yet.
 
-### If the current period's brief has already been sent or approved
-You see a chooser with three options:
+## Which brief your update goes into
 
-- **Reopen the sent brief** — moves it back to `draft` so it's editable again. The original send is preserved in history.
-- **Start the next period's brief** — the most common choice. Creates a fresh draft for the upcoming period.
-- **Cancel** — back out of the flow.
+When you pick a client, SendBriefs works out the brief for the current period from the client's template and cadence, in your workspace's time zone:
 
-### If the client isn't on the Living period flow
-This happens when the client has no template, or contributions are disabled, or the cadence isn't periodic. You see a chooser with two options:
-
-- **Start a one-off brief** — creates a `one_off` brief that isn't tied to a recurring period.
-- **Pick a template** — choose any active template and create a brief from it.
-
-Whichever path you take, you end up in the editor with the right brief in front of you.
+- **This period's brief is open**: your update goes into it. **Adding to** shows its title.
+- **There's no open brief for this period**: SendBriefs creates a draft for the period and adds to it. A brief that has already been sent is never reopened.
+- **The client has other open briefs**, for example last period's that was never sent: a period selector lets you switch to one of them.
+- **The client can't take updates**: you get the [New brief](/app/new-brief/) choices instead (a recurring brief or a one-off). This happens when the client has no template and the workspace has no default template, when the template has contributions turned off, or when its cadence isn't weekly, biweekly, monthly or quarterly.
 
 ## Contribution modes
 
-Templates define how contributors interact with each other's work. Three modes:
+The mode decides what a contributor sees of the rest of the brief, and whether they can change it.
 
-### `append_no_context`
-The contributor sees only the **section skeleton** — the section headers and any placeholder text the template defines. They can't see what other contributors have written yet.
+| Mode                      | The contributor sees                                                                   | The contributor can                         |
+| ------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Append — no context**   | The brief's section headings and any blocks the template locks. Not what others wrote. | Add updates under any section.              |
+| **Append — with context** | The whole brief, read-only.                                                            | Add updates under any section.              |
+| **Collaborative**         | The whole brief, in the full [brief editor](/app/brief-editor/).                       | Edit, move or delete anything in the brief. |
 
-- **Use for:** independent contributors who shouldn't be biased by other sections' content (e.g., analyst notes, performance metrics).
-- **Tradeoff:** clean separation, but contributors may duplicate effort across sections.
+In both append modes, nobody can change what someone else wrote. Sections aren't assigned to people: any contributor can file an update under any section.
 
-### `append_with_context`
-The contributor sees the **full brief as read-only** before they contribute. They can read everyone else's sections but can only edit the section(s) assigned to them.
+**Append — no context** is the default. It keeps contributors from being swayed by each other's notes. **Append — with context** suits work that builds on other sections. **Collaborative** suits a small team, or one lead editor who pulls everything together.
 
-- **Use for:** teams that need context (e.g., strategy section that references the metrics section).
-- **Tradeoff:** safer than `collaborative` — no risk of accidental edits to teammates' work.
+### Where the mode is set, and which one wins
 
-### `collaborative`
-The contributor has **full editing rights** across the whole brief. They can rewrite, delete, or restructure any section, including ones assigned to other contributors.
+The mode can be set in three places. SendBriefs checks them in this order, and the first one that's set wins:
 
-- **Use when:** one lead editor finalizes everyone's work, or when you want a single cohesive voice instead of stitched-together contributions.
-- **Tradeoff:** maximum flexibility, maximum risk of stepping on a teammate's edits. Use with care.
+1. **Workspace override**: [Settings → General](/settings/general/), **Team contribution mode**. Leave it on **No override** to let each client or template decide.
+2. **Client**: the client's settings, **Brief defaults → Team contribution mode**. See [Client settings](/app/clients/#client-settings).
+3. **Template**: the template's **More… → Team contributions → Contribution mode**. See [Templates](/settings/templates/#more-settings).
 
-### Which mode applies (the order it resolves in)
+If none is set, the mode is **Append — no context**. The mode is read each time someone adds an update, so a change applies to the next update, also on briefs already open.
 
-The contribution mode resolves in this order, first match wins:
+## What a contributor sees
 
-1. **Client-level override** — set on the client record (rare; for one client that needs different rules).
-2. **Template setting** — set on the template in Settings → Templates.
-3. **Workspace default** — set on the workspace.
+In the two append modes, the full page shows:
 
-If none is set, the default is `append_with_context`.
+- **Adding to**, with the brief's title, its period and status, and **View the brief**.
+- The template's sections, with any **contributor prompt** the template gives a section, as a hint of what belongs there.
+- A box to write the update, with **File under** to pick its section. **General** is the default, for anything not tied to a section.
+- **Confirm & add another** saves the update and clears the box for the next one. The arrow beside it offers **Confirm & return** (pick another client) and **Confirm & done**.
+- **Your updates so far** (no context) or **The brief so far** (with context) underneath.
 
-## Contribution window
+Each update is saved when you confirm it. Contributors don't submit the brief: that's the next step for an Owner or Manager.
 
-Contributors can only contribute while the brief is in `draft` state. Once it transitions to `pending_approval`, `approved`, or `sent`, the contribute path is closed:
+In **Collaborative** mode, picking the client opens the brief straight in the full editor.
 
-- The **Add to a brief** flow will skip past briefs not in `draft` (it offers to start the next period instead).
-- The editor still opens, but the brief is read-only.
+In the editor, **Authors** shows who wrote each block. Updates filed under **General** offer **Move to** a section, or **Fine as is**.
 
-To re-open a brief for contributions after it's been submitted, transition it back to `draft` from the brief menu.
+## Telling people a brief is open
 
-## Section assignments
+Sections can't be assigned to teammates, and contributors aren't notified or reminded when a brief is open or its deadline is near. With [automatic drafts](/app/clients/#automatic-drafts) on, the teammate you chose for the client gets one Draft ready notice when the draft is made. Tell everyone else yourself when a brief is open for their part.
 
-Section assignment isn't available in the current preview: a template can't name who fills in each section, and SendBriefs doesn't notify or remind contributors when a brief is ready or its deadline is near.
+To see what's running late, use **Due briefs** in the sidebar, the Home dashboard, or the deadline status on the brief's page (**On track**, **Due soon** or **Overdue**).
 
-Tell your teammates yourself when a brief is open for contributions. Each of them opens it from **Add to a brief**. To see what's running late, use **Due briefs** in the sidebar, the Home dashboard, or the deadline status on the brief's page (**On track**, **Due soon** or **Overdue**).
+## When updates can be added
 
-## What contributors see
+Updates go into a brief only while it is a **Draft**. Once it is submitted for review or approved, it is locked, and new updates are refused until it goes back to draft:
 
-When a contributor lands in the editor via `/reports/update`:
+- **In review**: whoever is working on it can **Withdraw** it to draft.
+- **Changes requested**: **Move to draft**. The author can still fix it in the editor and **Resubmit** without it.
+- **Approved**: an Owner or Manager can **Unapprove** it, which returns it to draft.
 
-- The brief title shows at the top, with "Adding to: [brief title]" framing.
-- Only the sections they own (or all, in `collaborative` mode) have an editable cursor.
-- The block editor is otherwise identical to the main `/reports/[id]` editor.
-- They can save and leave; their contribution is auto-saved as they type.
+A sent brief never goes back to draft. The next update starts the next brief.
 
-When they're done with their section, there's nothing to "submit." Contributions are saved continuously. The brief author reviews the assembled brief and moves it forward (submit for approval, or send directly).
+## Multi-contributor briefs and approvals
 
-## Multi-contributor and approvals
+If your workspace or the template requires approval before sending, the cycle is:
 
-If the workspace requires approval before send, the flow is:
+1. Each contributor adds their updates while the brief is a draft.
+2. An Owner or Manager reviews the assembled brief and makes the final edits.
+3. They click **Submit for review**. The brief is locked, and the approvers get a notification.
+4. A reviewer approves it, or requests changes.
+5. Once approved, an Owner or Manager sends it.
 
-1. Each contributor adds their section.
-2. Author reviews the assembled brief, makes any final edits.
-3. Author clicks **Submit for approval** → brief moves to `pending_approval`.
-4. Approver approves → `approved`.
-5. Author sends → `sent`.
-
-If a contributor adds content after step 3 but before the approver acts, the approver sees the latest content (the brief is the same record; submissions don't snapshot it). Either contribute before submit, or pull the brief back to draft.
+By default, Members add updates but can't submit, approve or send. An Owner or Manager can let a member do those for their own briefs with [brief permissions](/app/team/#brief-permissions). Because the brief is locked in review, what the reviewer approves is what goes out. See [Edits & approvals](/flows/edits-and-approvals/).
 
 ## Common gotchas
 
-- **The resolver doesn't know about period boundaries until the brief exists.** If you click Add to a brief on Jan 1 and the December brief is still in draft, you'll be adding to the December brief — not starting January's. The disambiguation screen helps when the previous brief has been sent.
-- **`collaborative` mode is the most fragile.** If two people contribute simultaneously, whoever saves last wins on overlapping edits. For sensitive collaborative briefs, agree on a "who edits when" cadence.
-- **Contribution mode is template-level (with client override).** You can't switch modes per brief — it's resolved at brief creation and frozen for that brief.
+- **Last period's brief still open?** A new period gets its own brief. If last period's brief was never sent, it stays open and appears in the period selector. Bring its notes across from [New brief](/app/new-brief/#choose-another-period), or use **Carry forward** on the [Briefs](/app/briefs/) page.
+- **Collaborative mode is the least guarded.** Contributors can change each other's work, so agree who edits what.
+- **The pencil button can't take a note for a Collaborative client** or a template with contributions turned off. It hands your text to the full page instead.
 
 ## See also
 
-- [Settings → Templates → Editing a template](/settings/templates/#editing-a-template) — how sections are defined on templates
-- [Templating a recurring brief](/flows/templating-recurring/) — building the template that drives this flow
-- [Edits & approvals](/flows/edits-and-approvals/) — what happens after contributors are done
+- [Add an update](/app/add-an-update/): the pencil button and its panel
+- [Settings → Templates](/settings/templates/): sections, cadence and contribution settings
+- [Templating a recurring brief](/flows/templating-recurring/): building the template that drives this flow
+- [Edits & approvals](/flows/edits-and-approvals/): what happens after contributors are done
