@@ -46,7 +46,7 @@ Approval is set in [Settings → Approvals](/settings/approvals/):
 - **New Approval Flow** adds a rule for the whole workspace (**Workspace Default**), a role or a client with **Off**, **On** or **Enforced**, and ticks for **Can Approve Reports** and **Can Send Reports**. Those ticks only take rights away: unticked, they stop people the flow covers from approving or sending. Ticked, they give nobody a right their role or brief permissions don't already give.
 - A [template](/settings/templates/#settings-strip) can also require approval for every brief made from it.
 
-The most specific rule wins, except that an **Enforced** workspace rule beats everything. See [Which rule wins](/settings/approvals/#which-rule-wins).
+Among approval flows, the most specific one wins, except that an **Enforced** Workspace Default beats everything and a Client-Specific flow set to **Off** is skipped. The workspace switch and a template's own approval setting apply on top of any flow: if either is on, the brief needs approval, whatever a flow says. See [Which rule wins](/settings/approvals/#which-rule-wins).
 
 ### Submitting for review
 

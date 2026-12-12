@@ -11,7 +11,8 @@ import Screenshot from '../../../components/Screenshot.astro';
   <p class="sb-tldr-label">TL;DR</p>
   Turn on <strong>Require approval before sending any brief</strong> and every brief must be
   approved before it goes out. For finer control, add <strong>approval flows</strong> for a role, a
-  client or a person. An <strong>Enforced</strong> setting can't be overridden by anything below it.
+  client or a person. An <strong>Enforced</strong> Workspace Default can't be overridden by any
+  other flow.
 </aside>
 
 <Screenshot
@@ -37,7 +38,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 | Field                   | Options                                                                                                                                                                                        |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Scope**               | **Workspace Default**, **Role-Based** (Workspace Owner, Manager or Member), **Client-Specific** or **User-Specific**. The User-Specific person list is empty, so that scope can't be used yet. |
-| **Approval Required**   | **Off** (no approval), **On** (required, can be overridden by a more specific rule) or **Enforced** (required, can't be overridden).                                                           |
+| **Approval Required**   | **Off** (no approval), **On** (required, can be overridden by a more specific rule) or **Enforced** (required; on the Workspace Default, no other rule can override it).                       |
 | **Can Approve Reports** | Unticked, people this rule covers can't approve. Ticked, it leaves approving to their role and brief permissions.                                                                              |
 | **Can Send Reports**    | Unticked, people this rule covers can't send. Ticked, it leaves sending to their role and brief permissions.                                                                                   |
 
@@ -45,11 +46,13 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 ## Which rule wins
 
-Rules are checked in this order, and the first that applies wins:
+Approval flows are checked in this order, and the first that applies wins:
 
 **Enforced workspace** → **User** → **Client** → **Role** → **Workspace default**
 
-So an enforced workspace rule beats everything; otherwise a rule for a specific person beats one for their client, which beats one for their role.
+So an enforced workspace rule beats everything; otherwise a rule for a specific person beats one for their client, which beats one for their role. A Client-Specific rule set to **Off** is skipped, so the role or workspace rule decides instead. The winning flow sets whether approval is required and the **Can Approve Reports** and **Can Send Reports** ticks.
+
+The workspace switch and a template's own approval setting apply on top of the winning flow. A brief needs approval before it's sent if the switch is on, its [template](/settings/templates/#settings-strip) requires it, or the winning flow says **On** or **Enforced**. A flow set to **Off** never lifts the switch or the template's requirement.
 
 A flow can only take the right to approve or send away. It never gives it: Owners and Managers can approve and send by their role, and a Member can never approve a brief in review, whatever a flow says.
 
