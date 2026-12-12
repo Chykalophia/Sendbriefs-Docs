@@ -9,7 +9,7 @@ import Placeholder from '../../../components/Placeholder.astro';
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-The workflow: <strong>build one template → give each client a schedule → each month, make the due drafts in one go, finish them and send</strong>. Schedules make the drafts for you; you review and send every brief yourself. Nothing is sent automatically.
+The workflow: <strong>build one template → give each client a schedule → each month, make the due drafts in one go, finish them and send</strong>. Schedules make the drafts for you; you review and send every brief yourself. A schedule never sends a brief.
 </aside>
 
 ## The painful version (what we're replacing)
@@ -48,9 +48,9 @@ In each client's **Settings → Brief defaults**, set **Default template** to yo
 
 Schedules live at **[Settings → Scheduling](/settings/scheduling/)**. Click **New schedule** and choose:
 
-- **Client** and **Template**.
+- **Schedule name**, **Client** and **Template**.
 - **Frequency**: **Daily**, **Weekly** or **Monthly**. (Templates can also be biweekly or quarterly, but a schedule runs daily, weekly or monthly.)
-- **Day of month**, **Hour of day** and **Timezone**: when each period's brief is due.
+- **Day of week** (weekly) or **Day of month** (monthly), **Hour of day** and **Timezone**: when each period's brief is due.
 - **Auto-generate a draft each period**: off by default, so a draft is made when the first [update](/app/add-an-update/) for the client arrives in the period. Turn it on to get a blank draft every period, even with no updates.
 
 A schedule makes drafts; it never sends a brief. **Run now** on the Scheduling page makes this period's draft straight away without changing the schedule.
@@ -129,7 +129,7 @@ The review before sending is the habit that matters. It's where you add the per-
 
 To be honest about gaps:
 
-- **No automatic sending.** Every brief is sent by a person, from its own send page or in bulk from Briefs.
+- **No scheduled sending.** A person sends each brief, from its own send page or in bulk from Briefs. The one exception is a reviewer's **Approve with changes**, which sends the brief once its must-fix comments are resolved (see [Edits & approvals](/flows/edits-and-approvals/#reviewing)).
 - **No bulk schedule setup.** You add schedules one client at a time.
 - **No Slack digest of sent briefs.** Slack is marked "Coming soon" in Connected accounts. You get **Brief sent** notifications in the app, and by email if you turn that on.
 - **No correction note.** If a brief went out with bad data, fix the brief, add a line at the top saying what changed, then use **Send update** on the brief page to send the new version to the same people.
