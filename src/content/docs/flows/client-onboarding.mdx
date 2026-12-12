@@ -9,7 +9,7 @@ import Placeholder from '../../../components/Placeholder.astro';
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Four steps: <strong>create the client record (2 min) → add their contacts (2-3 min) → check the integration is connected (1 min, since most are workspace-level) → spin up their first brief from your house template (10-15 min)</strong>. Ship a test brief in the same sitting.
+Five steps: <strong>add the client (2 min) → add their contacts (2-3 min) → link their data sources (1 min; accounts are connected once for the workspace) → write and send their first brief (10-15 min) → give them a schedule</strong>. Ship the first brief in the same sitting.
 </aside>
 
 This is the recipe for adding a new client once your workspace is set up and you already have a house template. For the very first client, follow [Getting Started](/getting-started/welcome/) instead.
@@ -19,120 +19,118 @@ This is the recipe for adding a new client once your workspace is set up and you
 Have these ready:
 
 - **Client name** and **primary contact email**.
-- **Client logo** if you white-label.
-- **Access to integration data** *if you're using one*. In the current preview, the only working data integration is **ClickUp** (via Brief integrations). For monthly briefs that are mostly prose + tables, no integration is required.
+- **Client logo**, if you want it on their briefs and portal.
+- **Access to their data** *if you're using it*. Briefs can pull numbers from **Google Analytics** and tasks from **ClickUp** (see [Connected accounts](/settings/connected-accounts/)). For briefs that are mostly prose and tables, no integration is required.
 
-## Step 1: Create the client record (2 minutes)
+## Step 1: Add the client (2 minutes)
 
-1. **Clients → New client**.
+1. Open **Clients** and click **+ Add Client**.
 2. Fill in:
-   - **Name** (display name in your nav).
-   - **Website** (optional but useful for context).
-   - **Logo** (optional; for white-label briefs).
-   - **Primary contact name + email** (recommended — they'll be the default brief recipient).
-3. Click **Create**.
+   - **Client Name** (required).
+   - **Slug** (required; made from the name, used in brief and portal links).
+   - **Website URL** (optional but useful for context).
+   - **Logo URL**, or **Upload file** (optional).
+   - **Default Report Template**: your house template.
+   - **Primary Contact** name and email (recommended: they become the client's first contact, with **Receive reports** on).
+3. Click **Create Client**.
 
-You'll land on the client detail page.
+You'll land on the client's page. See [Clients → Add a client](/app/clients/#add-a-client).
 
 ## Step 2: Add the rest of the contacts (2-3 minutes)
 
-From the client detail page, click **Contacts → Add contact** for each person:
+Open the client's **Contacts** page and click **Manage Contacts** to add each person, or link someone who's already a contact of another client. Adding contacts is for owners and managers. Give each a role; the common ones:
 
-| Role | Typical use | `receive reports` |
+| Role | Typical use | **Receive reports** |
 |---|---|---|
 | **Primary** | The main day-to-day contact. | On |
 | **Stakeholder** | Execs or specialists who want visibility. | Usually on |
 | **Billing** | Handles invoices and money questions. | Usually off |
 | **Technical** | Owns the data connection (e.g., the GA4 property admin). | Usually off |
 
-Toggle **receive reports** for each based on whether that contact should be in the brief recipient list.
+Other roles, such as CEO, Marketing or Operations, are in the list too. Turn **Receive reports** on for each contact who should get the brief by email. **Set primary** marks the main contact.
 
-> **Reminder:** clients don't log in. Every contact reads briefs by email and via a signed-link portal. The role is for your organization; it doesn't change what they see.
+> **Reminder:** clients don't have SendBriefs accounts. Contacts read briefs in their email and in your [client portal](/app/client-portal/), which opens from a link in the email. The role is for your organization; it doesn't change what they see.
 
-## Step 3: Confirm data sources (1 minute)
+## Step 3: Link their data sources (1 minute)
 
-Integrations are connected at the **workspace** level, not per-client. If your workspace already has Google connected (the typical case), you don't need to do anything here — the connection is already in place.
+Google Analytics and ClickUp are connected once for the **workspace**, in **[Settings → Connected accounts](/settings/connected-accounts/)**. If yours are already connected, there's nothing to connect here.
 
-What changes per-client is which property/account you bind to in the brief editor. You'll do that in the next step.
+What's per client is which property or list feeds their briefs. On the client's **Overview**, add a **data stream** and pick their GA4 property or ClickUp list. Data sources are linked per client, so one client's numbers never land in another's brief.
 
-If the new client uses data sources you haven't connected yet (e.g., a Slack channel, or one of the integrations on the roadmap), do that now from **Settings → Integrations**.
-
-## Step 4: Build the first brief (10-15 minutes)
+## Step 4: Write the first brief (10-15 minutes)
 
 1. Click **New brief** in the sidebar.
-2. Pick the new client: click its tile under **Who's this brief for?**, or search for it.
-   - If the client has a template with a regular cadence (set with **Default template** in the client's settings, or the workspace default), SendBriefs creates the draft for the current period and opens it in the editor.
-   - For a brief outside the schedule, choose **Start a one-off brief**. See [New brief](/app/new-brief/).
-3. Fill in the sections the template defines (the default starter has Done / In Progress / To Do / Additional Notes). Use the slash menu inside any section to add blocks.
-4. Click **Preview** at the top of the editor to see how the brief reads. Spot-check branding and the period header.
+2. Pick the new client. It has no schedule yet, so it has no brief due and is tucked under "quiet clients hidden": type its name in the search box (or click **Show**), then click its tile.
+3. Pick the period from the strip and click **Create draft**. The draft uses the client's **Default template** (or the workspace default) and opens in the editor. See [New brief → Choose another period](/app/new-brief/#choose-another-period).
+4. Fill in the template's blocks. Use the **Blocks** panel, or type `/` in a text block, to add more.
+5. Click **Preview** at the top of the editor and choose **View email** or **View portal**. Spot-check branding and the period.
 
 ## Step 5: Sanity-check before sending
 
-There's no "send test to me" button on the brief itself in the current preview. To sanity-check rendering:
+There's no "send test to me" button on a brief. To sanity-check it:
 
-- **Use the Preview pane** for the in-app rendered version with branding.
-- **Test the email wrapper** at Settings → Email Layout → open a layout → **Email myself** (this sends a sample with placeholder content).
-- **Or use a "smoke-test client" pattern** — a client record with your own email on a `receive reports`-on contact. Send to that client first, then to the real one.
+- **Use Preview → View email** for the email exactly as it will be sent, with its From, To and Subject lines.
+- **Test the email frame** at **Settings → Email layout** → open a layout → **Preview** → **Email myself** (this sends a sample with placeholder content).
+- **Or use a test client**: a client with yourself as its contact, with **Receive reports** on. Send to that client first, then to the real one. It counts towards your plan's clients, so archive it afterwards.
 
 ## Step 6: Send to the client
 
 When the preview looks right:
 
-1. Click **Send** on the brief.
-2. Confirm the recipient list.
-3. Hit Send.
+1. Click **Send**. The **Send this brief** page opens.
+2. Check the recipients: every contact with **Receive reports** on is ticked.
+3. Click **Send to N people**.
 
-The brief moves to `sent`. The engagement bar at the top fills in as deliveries land; the delivery card below shows per-recipient status.
+The brief moves to **Sent**. The **Seen by** card on the brief page shows each recipient's delivery and reads as they come in.
 
-> If your workspace requires internal approvals, the path is **Send → Submit for approval → approver clicks Approve → Send**. Adds a step but no more than a few minutes for a routine brief.
+> If your workspace requires approval, the path is **Submit for review → an approver clicks Approve → Send**. It adds a step, but only a few minutes for a routine brief.
 
-## Step 7: Move them into the recurring cycle
+## Step 7: Give them a schedule
 
-If recurring sends are available in your workspace and you have a steady cadence (most agencies do):
+So the client's briefs come due every period (most agencies want this):
 
-1. From the brief detail page, set up a **recurring schedule** matching your house cadence.
-2. Done. Future periods will create + render + send automatically; you'll review them as part of your weekly cycle.
+1. Open **[Settings → Scheduling](/settings/scheduling/)** and click **New schedule**.
+2. Pick the client, your house template, and the frequency, day and time that match your cadence.
+3. Save. The client now shows up in [Due briefs](/app/due-briefs/) whenever a brief is due.
 
-If recurring isn't available yet for your workspace, hold this client in your manual rotation — create + send each period from the template until the feature ships.
+A schedule makes each period's draft; you still finish and send every brief yourself. You'll pick them up as part of your [monthly cycle](/flows/monthly-reporting/).
 
 ## A useful onboarding-day checklist
 
 Walk through this when you onboard a new client:
 
-- Client record created (name, website, logo)
-- All contacts added with correct role + `receive reports` flag
-- Integration available at the workspace level for the data the brief needs
-- House template applied to the first brief
-- Data blocks bound to the correct properties/accounts for this client
+- Client added (name, website, logo, default template)
+- All contacts added with the right role and **Receive reports** setting
+- Data streams added on the client's Overview, if the brief uses live data
+- First brief made from the house template
 - Preview reviewed — numbers spot-checked against source platforms
 - Test brief sent to your own email
 - Test reviewed — looks right
 - Real brief sent to client
-- Recurring schedule set up (if available)
-- Client added to your Friday review queue (mental note or actual calendar entry)
+- Schedule added in Settings → Scheduling
 
 ## Common bumps
 
 ### The client uses an integration that's not connected yet
 
-If it's on our roadmap ([Integrations](/settings/connected-accounts/)) but not live, you can still build the brief with manual/prose content for that section until the integration ships. Or skip that brief block entirely for now.
+SendBriefs pulls data from Google Analytics and ClickUp today; Slack is marked "Coming soon" in [Connected accounts](/settings/connected-accounts/). For any other source, type the numbers into Metric tile, Stats grid or Table blocks, or leave that part out for now.
 
 ### Your house template has blocks that don't apply to this client
 
-Edit the brief (not the template) to remove or hide those blocks for this client. Don't fork the template just for one client unless you have multiple clients with the same pattern.
+Edit the brief (not the template) to remove those blocks for this client. Don't fork the template just for one client unless you have multiple clients with the same pattern.
 
-### Client doesn't have a logo yet, but you white-label
+### Client doesn't have a logo yet
 
-Leave the client logo blank — the workspace branding shows up instead. Add the logo later when you have it; previously-sent briefs are frozen so they keep the old branding, but new ones pick up the change.
+Leave the client logo blank — the workspace branding shows up instead. Add the logo later in the client's **Settings → General** when you have it. Emails already sent keep the branding they went out with.
 
-### Client wants their own "from address"
+### Client wants their own "from" line
 
-The "from" address is set at the **workspace** level (Settings → Email Settings) and can optionally be overridden at the **template** level (so different report types can send from different addresses). There's no **per-client** sender address override today — if you need a per-client sending domain, the workarounds are:
+The "from" name and address are set for the **workspace** in [Settings → Email sending](/settings/email-sending/), and a **template** can use its own sender name and address unless the workspace locks them. For one client, you can set **From name on emails** in the client's **Settings → Branding**. There's no per-client "from" address; if a client needs its own, either:
 
-- Create a dedicated template for that client with its own sender address.
+- Create a template for that client with its own sender address.
 - Or run that client in a separate workspace.
 
-The **Custom domain** add-on is required for production custom-domain sending — talk to support to wire up the DNS.
+A sender address must be verified before it's used. To send from your own domain's reputation, add your own sending provider in [Email sending](/settings/email-sending/#bring-your-own-sending-provider). The **Custom domain** add-on is different: it serves the client portal and brief links on your own domain, such as `reports.your-domain.com`. See [Settings → General → Custom domain](/settings/general/#custom-domain).
 
 ## See also
 
