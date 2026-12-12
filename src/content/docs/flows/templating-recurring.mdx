@@ -18,7 +18,7 @@ A template is a saved brief structure that you can spin up new briefs from. It r
 
 - The block layout — text, headings, data blocks, charts, callouts, in the order you set.
 - The default **cadence** — daily, weekly, biweekly, monthly, quarterly, milestone, ad-hoc, or custom. The cadence drives default title and slug formatting; the **scheduler** (Settings → Reports → Scheduling) is a separate concept that only supports daily / weekly / monthly today.
-- The section structure — section titles, default content statuses, default assignments.
+- The section structure — section titles and default content statuses.
 
 What a template does NOT remember:
 
@@ -69,9 +69,8 @@ For team workflows:
    - **Icon** (emoji).
    - **Default content** (a Tiptap JSON block that pre-fills the section).
    - **Placeholder text** that prompts the contributor.
-   - **Default assignee** — the team member who's expected to fill it in.
 
-When a new brief is created from this template, the sections come pre-assigned and notifications go out to assigned contributors.
+Sections can't be assigned to teammates yet. When [Automatic drafts](/app/clients/#automatic-drafts) creates a brief from the client's default template, only the draft owner gets a Draft ready notice: tell other contributors yourself, and they add their part through **Add to a brief**.
 
 ## Working across clients
 
@@ -130,7 +129,6 @@ We'll update this page when the templating language ships more comprehensively. 
 ## Common gotchas
 
 - **A data block bound to an unavailable property breaks the brief render.** The editor surfaces a warning before send — don't ignore it. Either fix the binding or remove the block.
-- **Section assignments carry forward.** If you change who owns a section, change it in the template, not just on one brief — otherwise the same person gets assigned every period from now on.
 - **Template edits affect future briefs only.** Past sends are frozen. Don't expect a template fix to retroactively change what a client already received.
 - **"Save as template" doesn't archive the source brief.** The brief you saved from continues to exist independently. If you want to clean up, delete the source brief after templating.
 
