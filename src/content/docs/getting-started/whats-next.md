@@ -7,89 +7,77 @@ sidebar:
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Five things to do next, in order of leverage: (1) save the brief you just sent as a template, (2) invite your team and assign sections, (3) connect the rest of your clients, (4) tune notifications so the right people get pinged, (5) move briefs onto a recurring schedule.
+Five things to do next, in order of leverage: (1) save the brief you just sent as a template, (2) invite your team, (3) add the rest of your clients, (4) tune notifications, (5) put each client on a schedule so its briefs come up when they're due.
 </aside>
 
 You sent your first brief. Now compound the value.
 
 ## 1. Save the brief as a template
 
-The starter templates are fine, but the brief you just shipped is closer to your house style than anything we ship by default.
+A new workspace starts with one template, **Weekly update**, and the gallery in **Settings → Templates** has more. The brief you just shipped is closer to your house style than any of them.
 
-From the brief detail page, open the menu and click **Save as template**. Give it a name like "Monthly performance — house style." It'll show up in the template picker for every new brief.
+Open the brief in the editor, click **⋯ More actions** in the top bar and choose **Save as template**. Give it a name like "Monthly performance — house style" and click **Save template**. It shows up in **Settings → Templates** and in the template pickers.
 
-Templates remember:
+What the template keeps:
 
-- The block structure (text, metrics, charts, callouts, etc.).
-- The default cadence (daily, weekly, biweekly, monthly, quarterly, milestone, ad-hoc, or custom).
-- The sections and their status defaults.
+- The brief's blocks as they are, text included. Remove anything client-specific afterwards.
+- No client and no live values: data fields fill in again for each client and period.
 
-What templates *don't* lock in: the specific data values (those re-resolve each period) or the client (you pick that when you create a new brief from the template).
+A saved template starts with the cadence **Ad hoc**, with no fixed period. To use it for a recurring brief, open it from **Settings → Templates**, click **Edit** and set its **Cadence**: **Daily**, **Weekly**, **Biweekly**, **Monthly** or **Quarterly**.
 
 Full guide: [Templating a recurring brief →](/flows/templating-recurring/)
 
 ## 2. Invite your team
 
-If you're the only person writing briefs, skip this. If anyone else contributes — even one teammate doing edits — bring them in now.
+If you're the only person writing briefs, skip this. If anyone else contributes, even one teammate doing edits, bring them in now.
 
-From **Settings → Team**, click **Invite member**. Add their email and pick a role:
+Open **Team** in the sidebar and click **Invite member**. Enter their email, pick a role and click **Send Invitation**. **Add member** next to it creates the account for them instead.
 
-- **Owner** — full control, including billing and workspace deletion.
-- **Admin** — full control except deleting the workspace.
-- **Member** — can create and edit briefs they own; can read briefs from teammates and the client directory; can't manage billing, team, or workspace settings.
+| Role        | Can                                                                                                                                                            |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**   | Everything, including billing and deleting the workspace. Not offered when inviting: an owner makes someone an owner by changing an existing member's role.    |
+| **Manager** | Manage clients, contacts, templates, settings and team members; approve and send briefs. Can't manage billing, change roles or delete the workspace.           |
+| **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add contacts. Approving and sending are off unless you turn them on for them. |
+| **Client**  | Read the briefs of the clients you choose.                                                                                                                     |
 
-Once they accept the invite, you can assign brief sections to them. This is the unlock for "I write the strategy section, you write the analytics section" without anyone stepping on anyone's toes.
+Teammates add their part to a brief with [Add an update](/flows/add-an-update/). Sections can't be assigned to people, and SendBriefs doesn't remind anyone about a deadline: tell your team what you need from them, and check **Due briefs** for what's due soon or overdue.
 
-[Workspaces →](/app/workspaces/)
+[Team →](/app/team/)
 
-## 3. Connect the rest of your clients
+## 3. Add the rest of your clients
 
-The first client took you ~10 minutes. The next ones will be much faster — most of the time was understanding the integration flow, which only happens once.
+The first client took you about 10 minutes. The next ones are faster:
 
-Per-client steps after the first:
+1. **Clients → + Add Client**: name, slug, and optionally website, logo and primary contact. About a minute.
+2. **Contacts → Manage Contacts**: add anyone else who should receive the brief. **Import CSV** adds several at once.
+3. **Data streams** on the client's **Overview** (optional): link the client's Google Analytics property or ClickUp list if its briefs should fill in numbers or tasks.
 
-1. **Clients → New client** — name, optional website, optional logo. ~30 seconds.
-2. **Contacts** — add the people who'll receive the brief. ~1 minute per contact.
-3. Skip the integration setup if your briefs don't need auto-ingested data (most don't in the current preview). Add a Brief integrations mapping later if you want a ClickUp list to auto-append into a brief template.
-
-Keep one client as your **smoke-test client** — the simplest setup, the most forgiving recipient. Use it to verify new templates or test new features before you roll changes out to your real client list.
+Keep one client as your **smoke-test client**: the simplest setup, with your own address as its only contact. Use it to try new templates before you roll them out to your real clients.
 
 Full guide: [Onboarding a new client →](/flows/client-onboarding/)
 
 ## 4. Tune notifications
 
-Once you have teammates and clients, you'll start getting notified about brief activity. Out of the box:
+Once you have teammates, you'll get notified about brief activity. Each teammate chooses their own notifications in **Settings → Notifications** (under **Delivery**), with an **In-app** and an **Email** switch for each event:
 
-- **In-app notifications** are on for most events.
-- **Email notifications** are limited to approvals and mentions.
+- **In-app** is on for every event.
+- **Email** is on only for the approval events: a brief submitted for your approval, your brief approved, and changes requested on your brief.
 
-You can change this per event type from **Settings → Delivery → Notifications** (or the standalone `/notifications` page from the sidebar):
+The events are briefs submitted for approval, approved, sent back with changes, and sent; new team members; email delivery failures; and automatic drafts ready for you. In-app notifications land in **Notifications** in the sidebar.
 
-| Event | What it means |
-|---|---|
-| `report_submitted` | A brief is waiting for your approval. |
-| `report_approved` | A brief you authored was approved. |
-| `report_rejected` | A brief you authored had changes requested. |
-| `report_sent` | A brief you authored was emailed to the client. |
-| `member_joined` | A new teammate joined the workspace. |
+[Settings → Notifications →](/settings/notifications/)
 
-(The app also has `section_assigned`, `section_reminder`, `section_comment` and `mention` types, but nothing sends them in the current preview, so they don't show in the settings list. SendBriefs doesn't remind contributors about a deadline: the **Due briefs** list and the Home dashboard show what's due soon or overdue.)
-
-For each event, you have separate in-app and email toggles plus a **Test** button. Tune aggressively — silence what you don't need.
-
-[Notifications →](/app/notifications/)
-
-## 5. Move briefs onto a recurring schedule
+## 5. Put each client on a schedule
 
 The whole point of SendBriefs is to stop assembling the same brief by hand every month.
 
-Recurring schedules live at **Settings → Scheduling**. Each schedule is per-client + frequency (daily / weekly / monthly) + time-of-day. Once configured, the scheduler creates a draft brief on the cadence, routes it through your approval workflow (if enabled), and emails it on the scheduled day.
+Schedules live in **Settings → Scheduling**. Each one is for one client: a template, a frequency (**Daily**, **Weekly** or **Monthly**), a day, an hour and a timezone. A scheduled client shows up in [Due briefs](/app/due-briefs/) when its brief is due. By default its draft is made when the first update for that period arrives; turn on **Auto-generate a draft each period** to get a blank draft every period.
 
-You get notified at each step so you can catch issues, but you're not the bottleneck for the standard path.
+A schedule never sends anything. You finish each draft, get it approved if your workspace needs that, and send it yourself.
 
-> **Frequency vs template cadence.** A template can have a cadence of `biweekly`, `quarterly`, `milestone`, etc., but the scheduler today only supports `daily`, `weekly`, and `monthly`. For other cadences, you create each period's brief from **New brief**.
+For a brief every two weeks or every quarter, use [Automatic drafts](/app/clients/#automatic-drafts) in the client's **Settings**: it makes each period's draft a set number of days before the period ends, from the cadence of the client's template, and tells the teammate you pick that it's ready.
 
-Full guide: [Monthly client reporting workflow →](/flows/monthly-reporting/)
+[Scheduling →](/settings/scheduling/)
 
 ---
 
@@ -97,41 +85,40 @@ Full guide: [Monthly client reporting workflow →](/flows/monthly-reporting/)
 
 ### Set up approval workflows
 
-If your briefs need a second pair of eyes before they go out, turn on workspace-level approval enforcement. Briefs can't move to `sent` until they're `approved` by an authorized teammate.
+If your briefs need a second pair of eyes before they go out, turn on **Require approval before sending any brief** in **Settings → Approvals**. A brief then has to be approved by a teammate who can approve before it can be sent. It needs a plan that includes approval workflows.
 
-This is internal team approval — for the workflow where your *client* approves before send, see the [edits & approvals flow](/flows/edits-and-approvals/).
+This is internal team approval. For the workflow where your _client_ approves before send, see the [edits & approvals flow](/flows/edits-and-approvals/).
 
-[Edits & approvals →](/flows/edits-and-approvals/)
+[Approvals →](/settings/approvals/)
 
-### Set up ClickUp ambient ingest
+### Link Google Analytics or ClickUp data
 
-If your team tracks brief inputs in ClickUp, you can wire it up yourself:
+If your briefs report numbers from Google Analytics or tasks from ClickUp, let SendBriefs fill them in:
 
-1. **Settings → Integrations** → **Integrations** card → **Connect** on the ClickUp tile. Paste a personal API token from ClickUp's Settings → Apps page (tokens start with `pk_`).
-2. **Settings → Integrations** → **Brief integrations** card → **Add mapping**. Pick a brief template + the ClickUp integration + the source selector. New items in the list auto-append into the matching draft brief.
+1. **Settings → Connected accounts**: click **Connect** on **Google Analytics** or **ClickUp** and sign in.
+2. On each client's **Overview**, add a **Data streams** entry for its GA4 property or ClickUp list.
+3. In the brief editor, **Sync** pulls the latest numbers into data fields, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief.
 
-This is the one data-ingest integration that actually flows today.
-
-[Settings → Connected accounts →](/settings/connected-accounts/)
+[Connected accounts →](/settings/connected-accounts/)
 
 ### Enforce MFA for the whole workspace
 
-If your team handles client data, requiring multi-factor authentication is table stakes. From **Settings → Security**, flip on **Require MFA**. Members get a **7-day grace period** with a banner reminding them to enroll; after that, they're blocked from the dashboard until they set up TOTP via `/mfa-enroll`.
+If your team handles client data, requiring multi-factor authentication is table stakes. In **Settings → Security**, turn on **Require MFA for all members**. Members get a **7-day grace period** to enrol; after that, anyone without MFA is blocked from the workspace until they set it up.
 
 [Settings → Security →](/settings/security/#require-two-factor-authentication)
 
-### Tune per-client branding
+### Brand each client
 
-Every client can have their own logo. White-label work depends on this. Five minutes per client.
+Each client can have its own logo (in the client's **Settings → General**) and its own colours, brand mark, typography and email From name (in **Settings → Branding**). Anything left blank uses your workspace branding from **Settings → Logo and colors**.
 
-[Settings → Logo and colors →](/settings/logo-and-colors/)
+[Client settings →](/app/clients/#client-settings)
 
 ---
 
 ## When you get stuck
 
 - **Read the workflow docs.** Most "how do I…" questions are answered in [Processes & flows](/flows/monthly-reporting/).
-- **Email [support@sendbriefs.com](mailto:support@sendbriefs.com).** Real humans, four-hour response time, often much less.
+- **Email [support@sendbriefs.com](mailto:support@sendbriefs.com).** On every paid plan, you get a first reply within one business day.
 - **Help center on the marketing site.** Quick reference at [sendbriefs.com/help](https://sendbriefs.com/help).
 
-You're done with onboarding. The rest of these docs are reference — pull them up when you need them, ignore them otherwise.
+You're done with onboarding. The rest of these docs are reference: pull them up when you need them, ignore them otherwise.
