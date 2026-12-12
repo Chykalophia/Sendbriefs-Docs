@@ -28,6 +28,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 | **Owner**   | Everything, including billing, workspace settings and deleting the workspace.                                                                                                                                                                                                                    |
 | **Manager** | Manage clients, contacts, templates and team members; approve, send and resend briefs.                                                                                                                                                                                                           |
 | **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add or edit contacts. By default a member can't submit, approve or send; turn those on per member with [brief permissions](#brief-permissions). A member can always withdraw a brief from review back to draft. |
+| **Client**  | Sign in and read the briefs of the clients chosen for them, and nothing else: no editing, no other clients, no team or settings. Added by invitation only.                                                                                                                                       |
 
 Change someone's role with the picker on their row. **Remove** takes them out of the workspace.
 
@@ -43,10 +44,10 @@ Tabs show **Active**, **Suspended** or **All** members, and the chips filter by 
   alt="The Invite New Member form with Email Address and Role fields and a Send Invitation button."
 />
 
-| Button            | What happens                                                                                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Invite member** | Enter an email and role. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**. |
-| **Add member**    | Enter a name, email and role to create the account now. If they don't have a SendBriefs account yet, they're emailed a link to set their password.                             |
+| Button            | What happens                                                                                                                                                                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Invite member** | Enter an email and a role: **Member**, **Manager** or **Client**. For a Client, tick the clients they can see. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**. |
+| **Add member**    | Enter a name, email and role (**Member** or **Manager**) to create the account now. If they don't have a SendBriefs account yet, they're emailed a link to set their password.                                                                                       |
 
 If your plan has no free seats, you're offered **Upgrade plan**.
 
@@ -63,6 +64,10 @@ Click a member to see their briefs and sections from the last 90 days, and when 
 ### Access
 
 **Suspend access** ends their access to this workspace without deleting anything they wrote. Restore it from the same place.
+
+### Client access
+
+On a Client login's page, owners and managers see **Client access**: the clients this person can read briefs for. Tick or untick clients and click **Save client access**. A client left unticked is no longer visible to them.
 
 ### Brief permissions
 
