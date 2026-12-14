@@ -51,10 +51,10 @@ If you only send one report a year to one client, this is overkill. If you have 
 
 The fastest path to your first sent brief is the six-step Getting Started track:
 
-1. [Create your account](/getting-started/create-account/) — 3 minutes
-2. [Set up your first workspace](/getting-started/first-workspace/) — 5 minutes
-3. [Connect your first client](/getting-started/connect-first-client/) — 10 minutes
-4. [Send your first brief](/getting-started/send-first-brief/) — 15 minutes
-5. [What's next](/getting-started/whats-next/) — when you're ready to scale
+1. [Create your account](/getting-started/create-account/) with your invite: 3 minutes
+2. [Set up your first workspace](/getting-started/first-workspace/): 5 minutes
+3. [Connect your first client](/getting-started/connect-first-client/): 10 minutes
+4. [Send your first brief](/getting-started/send-first-brief/): 15 minutes
+5. [What's next](/getting-started/whats-next/): when you're ready to scale
 
-Total: roughly **35 minutes from signup to a brief in a client's inbox**. The next page is short — about 3 minutes.
+Total: roughly **35 minutes from your invite to a brief in a client's inbox**. The next page is short: about 3 minutes.
