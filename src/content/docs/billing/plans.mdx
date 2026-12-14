@@ -7,55 +7,63 @@ sidebar:
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-The marketing-page tiers are <strong>Solo</strong>, <strong>Agency</strong> (featured), <strong>Agency Pro</strong>, and <strong>Enterprise</strong>. Pricing isn't finalized — current numbers are <em>Founders Circle preview pricing</em>. For up-to-date numbers, see <a href="https://sendbriefs.com/pricing">sendbriefs.com/pricing</a>. All paid plans start with a <strong>14-day free trial</strong>, no card required. <strong>White-label</strong> and <strong>Custom domain</strong> are add-ons that can be purchased on top of any paid plan (bundled with Enterprise).
+Three plans, priced by the number of <strong>active clients</strong> you send briefs to: <strong>Studio</strong> ($59 a month, 5 clients), <strong>Agency</strong> ($199, 25 clients, featured) and <strong>Agency Pro</strong> ($399, 75 clients), plus <strong>Enterprise</strong> by contract. Each extra active client is <strong>$14 a month</strong> on Studio, Agency and Agency Pro; Enterprise sets its own terms. Every plan has the whole brief workflow and <strong>unlimited team members</strong>. <strong>White-label</strong> is included from Agency up and a $19 add-on on Studio; a <strong>custom domain</strong> is included on Agency Pro and a $29 add-on below it. Every signup starts with a <strong>14-day free trial</strong>, no card required.
 </aside>
 
-> **Heads up: SendBriefs is in Founders Circle preview.** Plan amounts and limits below describe the current preview tiers — they may change before general availability. Treat this page as the *shape* of the plans, not contractual pricing.
->
-> **App naming vs marketing naming.** The product stores plan tiers under internal keys (`free`, `trial`, `starter`, `pro`, `professional`, `business`, `enterprise`). The marketing-page names — **Solo / Agency / Agency Pro / Enterprise** — are the customer-facing labels. Both refer to the same subscription system; the docs use the marketing names because that's what you'll see on the pricing page and on invoices.
+> **App naming vs marketing naming.** The product stores plan tiers under internal keys: `starter` is **Studio**, `pro` is **Agency**, `business` is **Agency Pro**, plus `trial`, `free` (what a lapsed trial keeps) and `enterprise`. The docs use the plan names, because that's what you'll see on the pricing page and on invoices.
+
+## The plans
+
+Prices in US dollars. "Active client" means a client whose status is **Active**; clients you set to inactive or archive don't count, even if they still have briefs.
+
+| | **Studio** | **Agency** (featured) | **Agency Pro** | **Enterprise** |
+|---|---|---|---|---|
+| Monthly | $59 | $199 | $399 | Talk to us |
+| Yearly (2 months free) | $590 | $1,990 | $3,990 | |
+| Active clients included | 5 | 25 | 75 | More than 75 |
+| Each extra active client | $14 a month | $14 a month | $14 a month | By contract |
+| Team members | Unlimited | Unlimited | Unlimited | Unlimited |
+| The whole brief workflow | Yes | Yes | Yes | Yes |
+| White-label (no "Sent via SendBriefs" line) | $19 a month add-on | Included | Included | Included |
+| Brief links on your own domain | $29 a month add-on | $29 a month add-on | Included | Included |
+
+On a yearly plan, each extra active client is $140 a year.
 
 ## How to pick a plan
 
 Pick based on the **constraint that bites first**:
 
-- If you'll exceed the **client count** in 6 months, size up.
-- If you'll exceed the **team size** in 6 months, size up.
-- If you need a feature only at higher tiers (e.g., API access, SSO), pick the tier that includes it.
-- If none of the above, start one tier lower and upgrade later — upgrades are immediate and prorated.
+- **Client count.** If you'll brief more clients than the plan includes, compare the extra-client cost with the next plan up. At $14 a client, Studio with 15 clients costs $199 a month, the same as Agency.
+- **Branding.** If your clients shouldn't see SendBriefs at all, Agency includes white-label; Studio needs the $19 add-on.
+- **Your own domain.** Agency Pro includes brief links on your own domain.
+- If none of the above, start one plan lower and upgrade later: upgrades are immediate and prorated.
 
-## Plan summary
-
-| Plan | Featured | Position |
-|---|---|---|
-| **Solo** | — | Founders / consultants with a small roster |
-| **Agency** | Yes — featured | Most agencies start here |
-| **Agency Pro** | — | Multi-line agencies |
-| **Enterprise** | — | Custom contract, custom integrations, SLA |
-
-> Specific client / team / send caps per plan change as we tune the product. **See [sendbriefs.com/pricing](https://sendbriefs.com/pricing) for current limits** — we don't quote numeric caps here so this page stays accurate as the plans evolve.
-
-All plans include:
+## What every plan includes
 
 - The full block editor and brief state machine
-- Workspace + member roles (Owner / Admin / Member)
-- The client portal (token-based, branded)
+- Review and approval before a brief goes out
+- Scheduled sends and contributor reminders
+- The client portal (token-based, branded with your logo and colors)
+- Email open tracking
+- Second-factor enforcement for your team and the audit log
+- Workspace and member roles (Owner / Admin / Member), with no limit on team members
 - Email delivery via SendGrid
-- In-app + email notifications
+- In-app and email notifications
 - Available integrations (Google, Slack, ClickUp)
-- 14-day free trial on signup
 
-What changes across tiers (as currently scoped):
+What changes across plans:
 
-- **Number of clients** allowed in the workspace
-- **Number of team members** allowed in the workspace
-- **API access** (Enterprise only, when it ships — see [API access](/api/coming-soon/))
+- **Number of active clients** included
+- **White-label** (included from Agency up)
+- **Custom domain** (included on Agency Pro)
+- **API access** (Enterprise only, when it ships; see [API access](/api/coming-soon/))
 
 **Add-ons (purchased separately):**
 
-- **White-label** — suppresses "Sent via SendBriefs" branding from emails and the portal.
-- **Custom domain** — host the recipient portal on your own subdomain (e.g., `briefs.youragency.com`).
+- **White-label**: $19 a month. Suppresses "Sent via SendBriefs" branding from emails and the portal.
+- **Custom domain**: $29 a month. Host the recipient portal on your own subdomain (e.g., `briefs.youragency.com`).
 
-Both are bundled into the **Enterprise** tier by default; available as à la carte purchases on paid plans below Enterprise. Manage from **Settings → Billing** under **Add-ons**.
+Manage both from **Settings → Billing** under **Add-ons**. See [Add-ons](/billing/addons/) for which plans include them.
 
 ## What's included regardless of plan
 
@@ -64,13 +72,13 @@ A few things don't depend on tier:
 - **Unlimited briefs.** No per-send fee. If your workspace is on the Agency plan with 25 clients, you can send weekly briefs to all 25 without extra charge.
 - **All integrations live for your account.** New integrations don't gate to higher tiers as we ship them.
 - **All starter templates.** New templates we ship are available to everyone.
-- **The 14-day trial** has full feature access at the Agency tier's limits — generous enough to test real workflows.
+- **The 14-day trial** has the Agency plan's features, white-label included, with up to 10 active clients — generous enough to test real workflows.
 
 ## Free trial
 
 Every signup includes a **14-day free trial**, no credit card required. During the trial:
 
-- Trial-tier client and user limits apply (see [sendbriefs.com/pricing](https://sendbriefs.com/pricing) for current numbers).
+- You can have up to 10 active clients and any number of team members.
 - All features are available, with a few Pro-gated surfaces (e.g., the `verified` portal access tier) locked.
 - Briefs send normally.
 
@@ -78,7 +86,7 @@ At day 15, you pick a plan and add payment, or your workspace pauses. **Your dat
 
 ## Annual vs monthly billing
 
-Annual plans typically save vs. monthly (we don't hardcode the exact discount here — see the pricing page). Annual is paid upfront in one charge.
+A yearly plan costs ten times the monthly price, so two months are free. It is paid upfront in one charge.
 
 Once you're confident SendBriefs is the platform you'll stay on, annual is the right call. The savings compound over the contract length, and you only have one renewal date to track.
 
@@ -99,12 +107,10 @@ Talk to sales: [email support@sendbriefs.com](mailto:support@sendbriefs.com) and
 
 ## What happens at plan limits
 
-Plan limits (client count, team size) are checked when you try to *add* a new one:
+Team members are unlimited on every plan, so only the active-client count matters:
 
-- **At the client limit**: adding another client surfaces a "you're at your plan limit" prompt with an **Upgrade** button.
-- **At the team limit**: same pattern for invites.
-
-There's no surprise charge if you hit a limit — the workspace just blocks the addition until you either upgrade or remove something.
+- **On a paid plan**, an active client beyond the plan's included count is billed at $14 a month and shows on your next invoice. On a monthly plan, set a client to inactive or archive it to stop paying for it. On a yearly plan, the extra clients billed for the year are the most you had active at once, so setting one inactive mid-term doesn't lower that year's charge.
+- **On the trial**, an 11th client is added as **Inactive**. Pick a plan to make it active.
 
 For the metering details (what's counted, how often, when limits are checked), see [Plan limits & metering](/billing/limits-and-metering/).
 
