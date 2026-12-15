@@ -34,11 +34,14 @@ import Screenshot from '../../../components/Screenshot.astro';
 | **Branding** | Your [logo and colours](/settings/logo-and-colors/), or the client's own if set.                                                                                                           |
 | **Body**     | The brief itself, with data fields filled in for each recipient (for example `{contact.first_name}`).                                                                                      |
 | **Link**     | A link to the brief in the [client portal](/app/client-portal/), if the portal is on.                                                                                                      |
-| **Footer**   | An unsubscribe link, and "Sent via SendBriefs" unless you have the White-label add-on.                                                                                                     |
+| **Footer**   | An unsubscribe link, and "Sent via SendBriefs" unless your plan includes White-label (the trial, Agency and up) or you bought the add-on.                                                  |
 
 ### Copies to your team
 
-If **Send a copy to our internal addresses** is on in [Email sending](/settings/email-sending/#copy-your-team-on-every-brief), those addresses are CC'd or BCC'd on every brief.
+If **Send a copy to our internal addresses** is on in [Email sending](/settings/email-sending/#copy-your-team-on-every-brief), your team gets one copy of every brief:
+
+- With **CC** and one shared email for all recipients, those addresses are CC'd on it, so clients see them.
+- With **BCC**, or when each recipient gets their own email, those addresses get a separate copy whose link opens the brief in SendBriefs, behind sign-in, instead of a client's portal link. Clients don't see those addresses.
 
 ### Tracking
 
