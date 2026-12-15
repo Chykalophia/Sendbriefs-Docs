@@ -79,6 +79,7 @@ export default defineConfig({
           items: [
             { label: 'Welcome', slug: 'getting-started/welcome' },
             { label: 'Create your account', slug: 'getting-started/create-account' },
+            { label: 'Beta and invite codes', slug: 'getting-started/beta-and-invite-codes' },
             { label: 'Set up your first workspace', slug: 'getting-started/first-workspace' },
             { label: 'Connect your first client', slug: 'getting-started/connect-first-client' },
             { label: 'Send your first brief', slug: 'getting-started/send-first-brief' },
