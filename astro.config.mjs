@@ -159,7 +159,7 @@ export default defineConfig({
             { label: 'Managing your subscription', slug: 'billing/managing-subscription' },
             { label: 'Invoices & receipts', slug: 'billing/invoices' },
             { label: 'Upgrading, downgrading, canceling', slug: 'billing/upgrading-canceling' },
-            { label: 'Add-ons — white-label & custom domain', slug: 'billing/addons' },
+            { label: 'Add-ons — white-label', slug: 'billing/addons' },
             { label: 'Plan limits & metering', slug: 'billing/limits-and-metering' },
           ],
         },
