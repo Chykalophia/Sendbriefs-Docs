@@ -1,79 +1,54 @@
 ---
-title: Add-ons — white-label & custom domain
-description: Two paid add-ons that change how briefs and the portal look to your clients.
+title: Add-ons — white-label
+description: The paid add-on that lets you take the "Sent via SendBriefs" line off your emails.
 sidebar:
   order: 5
 ---
 
 <aside class="sb-tldr">
 <p class="sb-tldr-label">TL;DR</p>
-Two add-ons live in <strong>Settings → Billing → Add-ons</strong>. <strong>White-label</strong> removes "Sent via SendBriefs" branding from emails and the portal. <strong>Custom domain</strong> serves the recipient portal from your own subdomain (e.g., <code>briefs.youragency.com</code>). White-label is included on Agency, Agency Pro and Enterprise and costs $19 a month on Studio. Custom domain is included on Agency Pro and Enterprise and costs $29 a month on Studio and Agency.
+One add-on is on sale, in <strong>Settings → Billing → Add-ons</strong>: <strong>White-label</strong>, which lets you take the "Sent via SendBriefs" line off your emails. It is included on Agency, Agency Pro and Enterprise and costs $19 a month on Studio. The same card can also show a <strong>Custom domain</strong> row. We don't sell it yet, so leave it off.
 </aside>
 
 ## What add-ons are
 
 Add-ons are paid features that live alongside your subscription plan. Plan tiers gate big chunks of functionality and limits. Add-ons toggle specific brand-presentation features.
 
-Two add-ons exist today:
-
-- **White-label** (`white_label`).
-- **Custom domain** (`custom_domain`).
-
-Both are workspace-scoped: enabling them affects every brief and portal page in the workspace.
+The one add-on on sale today is **White-label** (`white_label`). It is workspace-scoped: it applies to every brief the workspace sends.
 
 ## White-label
 
 **What it changes:**
 
-- The **"Sent via SendBriefs"** footer line is removed from outgoing emails.
-- SendBriefs branding is removed from portal headers and footers.
-- The recipient experience appears entirely as your agency.
+- You can take the **"Sent via SendBriefs"** line out of the email footer: turn off **Show SendBriefs branding** in the footer block. Without White-label that switch stays on, and the line is always sent.
 
 **What it doesn't change:**
 
-- The portal URL is still on `app.sendbriefs.com` unless you also have the Custom domain add-on.
 - The "from" address is still your workspace email (e.g., `reports@sendbriefs.com` or whatever's configured at Settings → Email Settings) — White-label doesn't change sender domains.
 - Internal app pages (everything inside the dashboard) still show SendBriefs branding to logged-in users.
 
-White-label is the right add-on for agencies that want to fully white-label the **recipient-facing** surface without using their own domain.
-
-## Custom domain
-
-**What it changes:**
-
-- The recipient portal is served from your subdomain — e.g., `briefs.youragency.com` instead of `app.sendbriefs.com/portal/...`.
-- Portal URLs embedded in emails now use the custom subdomain.
-- Combined with White-label, the recipient experience has no SendBriefs surface area at all.
-
-**What you need to set up:**
-
-- A subdomain you control (typically `briefs.` or `reports.` of your domain).
-- A DNS record (CNAME) pointing the subdomain at SendBriefs' portal.
-- TLS certificate provisioning (automatic once DNS resolves correctly).
-
-**The current setup path:** purchase the add-on in Settings → Billing, then **email support with your desired subdomain**. Custom domain DNS configuration isn't fully self-serve yet — support wires up the routing and certificate after you confirm the DNS record.
+White-label is the add-on for agencies whose clients shouldn't see SendBriefs in the emails they get.
 
 ## Pricing and bundling
 
 | | **Studio** | **Agency** | **Agency Pro** | **Enterprise** |
 |---|---|---|---|---|
 | White-label | $19 a month | Included | Included | Included |
-| Custom domain | $29 a month | $29 a month | Included | Included |
 
-- **The 14-day trial** includes White-label, so you see your briefs as Agency customers do. Custom domain is a $29 a month add-on on the trial too.
+- **The 14-day trial** includes White-label, so you see your briefs as Agency customers do.
 - **An included add-on can't be bought again**: Settings → Billing shows it as *Included with your plan*.
 
-If you bought an add-on and then move to a plan that includes it, cancel the add-on in the Stripe Customer Portal so you stop paying for it separately.
+If you bought White-label and then move to a plan that includes it, cancel the add-on in the Stripe Customer Portal so you stop paying for it separately.
 
 ## How to purchase
 
 1. **Settings → Billing → Add-ons** section.
-2. Click **Purchase** on the add-on you want.
+2. Click **Add to plan** on White-label.
 3. Stripe Checkout opens with the prorated charge.
 4. Confirm.
 5. The add-on activates immediately (no waiting for the next billing cycle).
 
-Both add-ons are recurring — they renew with your subscription.
+White-label is recurring — it renews with your subscription.
 
 ## How to cancel
 
@@ -83,21 +58,13 @@ Both add-ons are recurring — they renew with your subscription.
 
 Removal takes effect at the end of the current billing cycle (you keep the add-on for the rest of the period you paid for).
 
-## What happens to old briefs when an add-on is added or removed
+## What happens to old briefs when White-label is added or removed
 
-Briefs already sent are **frozen** with the branding state at the moment they shipped:
-
-- A brief sent before you bought White-label still shows "Sent via SendBriefs" in the recipient's inbox (the email was already delivered).
-- The portal view for that brief, however, re-renders on each visit — so it picks up the new White-label state.
-- A brief sent before you set up a Custom domain still has the original `app.sendbriefs.com` portal URL embedded in the recipient's email. New sends will use the custom subdomain.
-
-**Summary:** White-label changes show up immediately, even on past briefs' portal pages. Custom domain only applies to new sends — past emails keep their old portal URL.
+Briefs already sent are **frozen** with the branding state at the moment they shipped. A brief sent before you bought White-label still shows "Sent via SendBriefs" in the recipient's inbox, because the email was already delivered. Briefs you send after buying it, with **Show SendBriefs branding** off, go out without the line.
 
 ## Common gotchas
 
-- **Custom domain requires DNS access.** If you don't control DNS for the subdomain, you can't set this up. Plan around your IT team's lead time.
-- **Removing an add-on doesn't auto-revoke for in-flight briefs.** Cancelling Custom domain mid-cycle keeps it active until cycle end. Briefs in `draft` or `pending_approval` will still send with the custom domain until then.
-- **Moving to a plan that doesn't include a feature removes the bundled one.** Going from Agency to Studio drops the White-label that came with Agency unless you buy the add-on; going from Agency Pro to Agency drops Custom domain the same way. An add-on you bought yourself isn't touched by a plan change: it stays on and keeps billing until you cancel it in the Customer Portal.
+- **Moving to a plan that doesn't include White-label removes the bundled one.** Going from Agency to Studio drops the White-label that came with Agency unless you buy the add-on. An add-on you bought yourself isn't touched by a plan change: it stays on and keeps billing until you cancel it in the Customer Portal.
 - **Upgrades don't auto-cancel add-ons you bought.** If you bought White-label on Studio and move to Agency, cancel the add-on in the Customer Portal; Agency already includes it.
 - **White-label is workspace-wide.** You can't toggle it on for one client and off for another. For that pattern, run different agency brands in separate workspaces.
 
@@ -105,4 +72,3 @@ Briefs already sent are **frozen** with the branding state at the moment they sh
 
 - [Pricing & plans](/billing/plans/) — what each tier includes and where add-ons fit
 - [Managing your subscription](/billing/managing-subscription/) — Stripe Customer Portal
-- [Client portal](/app/client-portal/) — what changes for the client when these add-ons are active
