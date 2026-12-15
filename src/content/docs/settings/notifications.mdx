@@ -23,14 +23,16 @@ import Screenshot from '../../../components/Screenshot.astro';
 | Event                                 | Who gets it                                                                   | In-app | Email                                             |
 | ------------------------------------- | ----------------------------------------------------------------------------- | ------ | ------------------------------------------------- |
 | **Reports submitted for approval**    | Reviewers                                                                     | On     | On                                                |
-| **Your reports approved**             | The author                                                                    | On     | On                                                |
+| **Your reports approved**             | The author; also owners and managers when a member approves their own brief   | On     | On                                                |
 | **Changes requested on your reports** | The author                                                                    | On     | On                                                |
-| **Your reports sent**                 | The author                                                                    | On     | Off                                               |
+| **Your reports sent**                 | The author; also owners and managers when a member sends their own brief      | On     | Off                                               |
 | **New team members**                  | Owners and managers                                                           | On     | Off                                               |
 | **Email delivery failures**           | Whoever triggered the email                                                   | On     | Not available (email can't report its own outage) |
 | **Drafts ready for you**              | The teammate an [automatic draft](/app/clients/#automatic-drafts) is made for | On     | Off                                               |
 
-These are your own choices for this workspace; each teammate sets theirs. The table shows the defaults. In-app notifications appear in the [Notifications inbox](/app/notifications/).
+These are your own choices for this workspace; each teammate sets theirs. The table shows the defaults.
+
+When a member approves or sends their own brief using their [brief permissions](/app/team/#brief-permissions), the owners and managers who could approve that brief get an in-app notice, never an email. It follows their **In-app** switch for **Your reports approved** or **Your reports sent**: turning that switch off stops these notices too. In-app notifications appear in the [Notifications inbox](/app/notifications/).
 
 ## Related
 

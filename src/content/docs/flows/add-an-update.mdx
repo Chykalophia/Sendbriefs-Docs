@@ -11,8 +11,8 @@ sidebar:
   SendBriefs finds that client's brief for the current period, or starts it. The{' '}
   <strong>Team contribution mode</strong> decides what they see of everyone else's work: the section
   headings only, the whole brief read-only, or the full editor. Updates can only be added while the
-  brief is a draft; once this period's brief is approved or sent, a new update starts a second draft
-  for the same period.
+  brief is a draft; once this period's brief is approved or sent, a new update goes into the next
+  period's brief.
 </aside>
 
 ## What this flow is for
@@ -41,7 +41,8 @@ The full page asks for a client if none is picked yet.
 When you pick a client, SendBriefs works out the brief for the current period from the client's template and cadence, in your workspace's time zone:
 
 - **This period's brief is open** (a draft, in review or with changes requested): it's the brief **Adding to** points at. A draft takes your update; one in review or with changes requested refuses it until it's back to draft; see [When updates can be added](#when-updates-can-be-added).
-- **There's no open brief for this period**: SendBriefs creates a draft for the period and adds to it. An approved or sent brief doesn't count as open, so if this period's brief is already approved or sent, your update goes into a second draft for the same period, and the approved or sent brief is left as it was.
+- **There's no open brief for this period**: SendBriefs creates a draft for the period and adds to it.
+- **This period's brief is already approved or sent**: that period is done, so your update goes into the **next period's** brief. If the next period already has an open brief, the update goes there; if not, SendBriefs creates its draft. If the next period's brief is approved or sent too, the update moves on to the first period after it that isn't. The approved or sent brief is left as it was, and **Adding to** names the period your update goes into.
 - **The client has other open briefs**, for example last period's that was never sent: a period selector lets you switch to one of them.
 - **The client can't take updates**: you get the [New brief](/app/new-brief/) choices instead (a recurring brief or a one-off). This happens when the client has no template and the workspace has no default template, when the template has contributions turned off, or when its cadence isn't weekly, biweekly, monthly or quarterly.
 
@@ -99,10 +100,10 @@ Updates go into a brief only while it is a **Draft**. What happens to an update 
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **In review**         | Is refused: "This brief is no longer in draft — it can’t take updates right now." The pencil panel says "This brief is locked for review — your text is safe." Your text stays in the box. | Whoever is working on it can **Withdraw** it to draft. Then add the update.                                                                                                                              |
 | **Changes requested** | Is refused the same way.                                                                                                                                                                   | **Move to draft**, then add the update.                                                                                                                                                                  |
-| **Approved**          | Goes into a **second draft for the same period**. The approved brief doesn't change, and it's what gets sent unless someone acts.                                                          | Before anyone adds the update, an Owner or Manager, or a Member who approved their own brief, **Unapprove**s it, which returns it to draft.                                                              |
-| **Sent**              | Goes into a **second draft for the same period**. What the client received doesn't change.                                                                                                 | A sent brief never goes back to draft. To send a correction, edit the sent brief and use **Send update**; see [Edits & approvals](/flows/edits-and-approvals/#handling-client-edit-requests-after-send). |
+| **Approved**          | Goes into the **next period's brief**. The approved brief doesn't change, and it's what gets sent unless someone acts.                                                                     | Before anyone adds the update, an Owner or Manager, or a Member who approved their own brief, **Unapprove**s it, which returns it to draft.                                                              |
+| **Sent**              | Goes into the **next period's brief**. What the client received doesn't change.                                                                                                            | A sent brief never goes back to draft. To send a correction, edit the sent brief and use **Send update**; see [Edits & approvals](/flows/edits-and-approvals/#handling-client-edit-requests-after-send). |
 
-A second draft is a separate brief: nothing in it reaches the client until someone sends it, and it shows on the [Briefs](/app/briefs/) page beside the first. If one was made by mistake, copy the update into the right brief, then remove the extra draft with **Delete** in its row menu on the Briefs page.
+An update that went into next period's brief but belongs in this one can be moved by hand: copy it into this period's brief (unapprove it first, or for a sent brief edit it and use **Send update**), then delete the update from next period's brief in the editor.
 
 ## Multi-contributor briefs and approvals
 
@@ -114,13 +115,14 @@ If approval is required before sending, by the workspace, the template or an [ap
 4. An Owner or Manager approves it, or requests changes.
 5. Once approved, an Owner or Manager sends it.
 
-Updates added after step 3 don't go into the brief: see [When updates can be added](#when-updates-can-be-added). Tell contributors when you submit, so a late update doesn't end up in a second draft.
+Updates added after step 3 don't go into the brief: see [When updates can be added](#when-updates-can-be-added). Tell contributors when you submit, so a late update doesn't move to next period's brief.
 
 By default, Members add updates but can't submit, approve or send. With [brief permissions](/app/team/#brief-permissions), an Owner or Manager can let a member submit any brief for review, and approve or send briefs the member created. A member never approves a brief that's in review. Because the brief is locked in review, what the reviewer approves is what goes out. See [Edits & approvals](/flows/edits-and-approvals/).
 
 ## Common gotchas
 
 - **Last period's brief still open?** A new period gets its own brief. If last period's brief was never sent, it stays open and appears in the period selector. Bring its notes across from [New brief](/app/new-brief/#choose-another-period), or use **Carry forward** on the [Briefs](/app/briefs/) page.
+- **Two briefs for the same period?** Copy what you need into one of them, then remove the other draft with **Delete** in its row menu on the [Briefs](/app/briefs/) page. While a period has an open draft beside its approved brief, **Unapprove** on the approved brief fails.
 - **Collaborative mode is the least guarded.** Contributors can change each other's work, so agree who edits what.
 - **The pencil button can't take a note for a Collaborative client** or a template with contributions turned off. It hands your text to the full page instead.
 
