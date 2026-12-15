@@ -23,12 +23,12 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 ## Roles
 
-| Role        | Can                                                                                                                                                                                                                                                                                                                                         |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Owner**   | Everything, including billing, workspace settings and deleting the workspace.                                                                                                                                                                                                                                                               |
-| **Manager** | Manage clients, contacts, templates and team members; approve, send and resend briefs.                                                                                                                                                                                                                                                      |
-| **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add or edit contacts. By default a member can't submit, approve or send; turn those on per member with [brief permissions](#brief-permissions). A member can always withdraw a brief from review back to draft.                                            |
-| **Client**  | Sign in and read the briefs sent to the clients chosen for them, and those clients' contacts. Drafts, briefs not yet sent, and your team's comments, reviews and approvals stay hidden. Can't edit anything, see other clients, or see the team. Added by invitation only. See [What a Client login can see](#what-a-client-login-can-see). |
+| Role        | Can                                                                                                                                                                                                                                                                                                                                            |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Owner**   | Everything, including billing, workspace settings and deleting the workspace.                                                                                                                                                                                                                                                                  |
+| **Manager** | Manage clients, contacts, templates and team members; approve, send and resend briefs.                                                                                                                                                                                                                                                         |
+| **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add or edit contacts. By default a member can't submit, approve or send; turn those on per member with [brief permissions](#brief-permissions). A member can always withdraw a brief from review back to draft.                                               |
+| **Client**  | Sign in and read the briefs sent to the clients chosen for them, and those clients' contacts. Drafts, briefs not yet sent, and your team's comments, reviews and approvals stay hidden. Can't edit anything, or see other clients or the team page. Added by invitation only. See [What a Client login can see](#what-a-client-login-can-see). |
 
 Change someone's role with the picker on their row. **Remove** takes them out of the workspace.
 
@@ -70,14 +70,17 @@ Click a member to see their briefs and sections from the last 90 days, and when 
 A Client login reads, for each client chosen for them:
 
 - the briefs that have been sent to that client;
-- the client's profile and contacts.
+- each send of those briefs: when it went out and the email addresses it went to;
+- the names and profile photos of the teammates who wrote those briefs;
+- the client's profile and contacts;
+- whether the client's [automatic drafts](/app/clients/#automatic-drafts) are on, and how many days before a period ends they're made.
 
 It doesn't see:
 
 - drafts, briefs in review or with changes requested, or approved briefs that haven't been sent yet;
 - the comments, reviews and approvals your team leaves on briefs, a brief's activity log, or email opens and clicks;
 - the client's schedules;
-- other clients, the team page and other members, or workspace settings.
+- other clients, the team page, or workspace settings.
 
 They can't edit, comment, approve or send.
 

@@ -23,14 +23,14 @@ import Screenshot from '../../../components/Screenshot.astro';
 ## Adding an update
 
 1. Click the pencil button, or choose **Add an update** for a client in [search](/app/search-and-help/).
-2. Pick the client. **Adding to** shows which brief the note will go into; change the period there if needed.
+2. Pick the client. **Adding to** names the client; click it to switch to another client. The panel doesn't name the brief or period before you add: the confirmation does, once the note is in. To see the brief before you add, use the [full page](/flows/add-an-update/#which-brief-your-update-goes-into).
 3. Type what happened. **Enter** adds it, **Shift+Enter** starts a new line. Or press the microphone and speak.
 
 Each update you add is listed under the box so you can see where it went. Made a mistake? **Undo** appears in the confirmation for a few seconds.
 
 ## Where updates go
 
-Updates go into the client's brief for the current period. If this period's brief is already approved or sent, they go into the next period's brief instead, skipping any period whose brief is already approved or sent. Updates go only into a draft: if that brief is in review or has changes requested, the update is refused until it's back to draft. If the brief doesn't exist yet, it's created as a draft with the first update, unless the client's schedule makes drafts ahead of time (see [automatic drafts](/app/clients/#automatic-drafts)).
+Updates go into the client's open brief for the current period. If this period has no open brief and its brief is already approved or sent, they go into the next period's brief instead, skipping any period whose brief is already approved or sent, for up to 12 periods ahead. Updates go only into a draft: if that brief is in review or has changes requested, the update is refused until it's back to draft. If the brief doesn't exist yet, it's created as a draft with the first update, unless the client's schedule makes drafts ahead of time (see [automatic drafts](/app/clients/#automatic-drafts)).
 
 Notes land in a **General** section at the end of the brief. In the editor, each General note offers **Move to** a section, or **Fine as is** to leave it there.
 
