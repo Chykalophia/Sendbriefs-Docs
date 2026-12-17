@@ -38,7 +38,6 @@ Open **Team** in the sidebar and click **Invite member**. Enter their email, pic
 | **Owner**   | Everything, including billing and deleting the workspace. Not offered when inviting: an owner makes someone an owner by changing an existing member's role.    |
 | **Manager** | Manage clients, contacts, templates, settings and team members; approve and send briefs. Can't manage billing, change roles or delete the workspace.           |
 | **Member**  | Write and edit any brief in the workspace, add updates and create clients. Can't add contacts. Approving and sending are off unless you turn them on for them. |
-| **Client**  | Read the briefs sent to the clients you choose. Drafts and your team's comments stay hidden. Can't edit anything.                                              |
 
 Teammates add their part to a brief with [Add an update](/flows/add-an-update/). Sections can't be assigned to people, and SendBriefs doesn't remind anyone about a deadline: tell your team what you need from them, and check **Due briefs** for what's due soon or overdue.
 
