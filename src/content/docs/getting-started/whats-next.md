@@ -31,7 +31,7 @@ Full guide: [Templating a recurring brief →](/flows/templating-recurring/)
 
 If you're the only person writing briefs, skip this. If anyone else contributes, even one teammate doing edits, bring them in now.
 
-Open **Team** in the sidebar and click **Invite member**. Enter their email, pick a role and click **Send Invitation**. **Add member** next to it creates the account for them instead.
+Open **Team** in the sidebar and click **Invite member**. Enter their email, pick a role and click **Send Invitation**. **Add member** next to it sends the same invitation after checking that the workspace has a free seat.
 
 | Role        | Can                                                                                                                                                            |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
