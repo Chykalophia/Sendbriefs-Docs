@@ -69,7 +69,7 @@ Undo and redo sit above the brief. **Authors** chooses whether to **Hide**, **Sh
 Data fields (also called tokens) are placeholders that fill themselves in, such as `{client.name}`, `{period.label}` or `{ga.sessions|number}`. Type `{` in any text to add one, or open **Data tokens** for the full list.
 
 - Client, period and workspace fields always work.
-- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview).
+- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). After you reconnect an account, **Sync** fills only the empty fields of a brief you had already started: see [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working).
 - **Fields** lists every field in this brief, its value and where it comes from. **Edit live values…** lets you override a value for this brief.
 
 A template can mark fields as required; a brief with an empty required field can't be sent. If a field has no value at send time, you're warned that it will show as "—".
