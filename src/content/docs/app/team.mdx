@@ -10,9 +10,9 @@ import Screenshot from '../../../components/Screenshot.astro';
 <aside class="sb-tldr">
   <p class="sb-tldr-label">TL;DR</p>
   <strong>Team</strong> lists everyone in the workspace with their role.{' '}
-  <strong>Invite member</strong> emails an invitation; <strong>Add member</strong> creates the
-  account for them. On a member's page, owners and managers can give a member extra{' '}
-  <strong>Brief permissions</strong>: submit, approve or send their own briefs.
+  <strong>Invite member</strong> and <strong>Add member</strong> both email an invitation, and Add
+  member first checks for a free seat. On a member's page, owners and managers can give a member
+  extra <strong>Brief permissions</strong>: submit, approve or send their own briefs.
 </aside>
 
 <Screenshot
@@ -43,10 +43,10 @@ Tabs show **Active**, **Suspended** or **All** members, and the chips filter by 
   alt="The Invite New Member form with Email Address and Role fields and a Send Invitation button."
 />
 
-| Button            | What happens                                                                                                                                                                                                |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Invite member** | Enter an email and a role: **Member** or **Manager**. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**. |
-| **Add member**    | Enter a name, email and role (**Member** or **Manager**) to create the account now. If they don't have a SendBriefs account yet, they're emailed a link to set their password.                              |
+| Button            | What happens                                                                                                                                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Invite member** | Enter an email and a role: **Member** or **Manager**. They get an [invitation email](/emails/team-notifications/) and join when they accept. Pending invitations are listed with **Resend** and **Revoke**.                                 |
+| **Add member**    | Enter an email and a role: **Member** or **Manager**. It checks that the workspace has a free seat, then sends the same invitation. Either way they join only when they accept, creating a SendBriefs account first if they don't have one. |
 
 If your workspace has a custom member cap and it's full, you're offered **Upgrade plan**.
 
