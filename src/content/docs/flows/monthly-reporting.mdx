@@ -92,7 +92,14 @@ These are the conversations you want to be in. They're not formatting questions;
 
 ### A connected account stops working
 
-If a Google or ClickUp connection expires or its token is revoked, data fields from it stop filling in. Reconnect it in **[Settings → Connected accounts](/settings/connected-accounts/)**, then click **Sync** in each open brief's editor to pull the data again. A field still without a value shows as "—", and the send page warns you before it goes out.
+If a Google or ClickUp connection expires or its token is revoked, data fields from it stop filling in. For now, Google ends each connection after 7 days (see [Connected accounts](/settings/connected-accounts/#setting-it-up)).
+
+1. In **[Settings → Connected accounts](/settings/connected-accounts/)**, click **Disconnect**, then **Connect**, and sign in again. Disconnecting also removes every client's data streams from that account.
+2. For Google Analytics, pick the GA4 property and click **Save**.
+3. Add the data streams again on each client's **Overview**. If your clients have different properties, save the right one before you add each client's stream.
+4. Click **Sync** in each open brief's editor to pull the data again.
+
+A field still without a value shows as "—", and the send page warns you before it goes out.
 
 ### A schedule run fails
 

@@ -29,6 +29,10 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 ## Setting it up
 
+:::caution[Google Analytics is limited for now]
+Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so it has to be made again. See [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working).
+:::
+
 1. Click **Connect** and sign in to the service.
 2. For Google Analytics, pick the **GA4 property** here on the connected account and click **Save**. You can't pick it on the client's page: a data stream uses the property that is saved here when you add or edit it. If your clients have different properties, save the right one here first, then add that client's stream.
 3. Open the client's [Overview](/app/clients/#overview) and add a **data stream**: tick the Google Analytics metrics you want, or pick the client's ClickUp list. Streams are added per client, so one client's numbers never land in another's brief.

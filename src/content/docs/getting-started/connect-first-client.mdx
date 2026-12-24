@@ -74,11 +74,11 @@ See [Contacts](/app/contacts/) for everything else.
 
 ## Linking the client's data (optional)
 
-You don't need any data connected to write and send a brief: you can write it all in the editor. Connect data when you want briefs to fill in numbers or tasks for you:
+You don't need any data connected to write and send a brief: you can write it all in the editor. Connect data when you want briefs to fill in numbers or tasks for you. Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so it has to be made again.
 
-1. In **Settings → Connected accounts**, click **Connect** on **Google Analytics** or **ClickUp** and sign in. You do this once for the workspace. For Google Analytics, pick the GA4 property there and click **Save**. **Slack** is marked **Coming soon**.
+1. In **Settings → Connected accounts**, click **Connect** on **Google Analytics** or **ClickUp** and sign in. You do this once for the workspace. For Google Analytics, pick the GA4 property there and click **Save**. If your clients have different properties, save the right one there before you add each client's stream. **Slack** is marked **Coming soon**.
 2. On the client's **Overview**, use the **Data streams** card to add that client's Google Analytics metrics or ClickUp list. Data is linked per client, so one client's numbers never land in another's brief.
-3. In the brief editor, **Sync** pulls the latest data into fields like `{ga.sessions|number}`, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief.
+3. In the brief editor, **Sync** pulls the latest data into fields like `{ga.sessions|number}`, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief. For ClickUp, use either a list on the client or the import, not both.
 
 <Screenshot
   src="/screenshots/app/client-overview.webp"
