@@ -49,7 +49,7 @@ The first client took you about 10 minutes. The next ones are faster:
 
 1. **Clients → + Add Client**: name, slug, and optionally website, logo and primary contact. About a minute.
 2. **Contacts → Manage Contacts**: add anyone else who should receive the brief. **Import CSV** adds several at once.
-3. **Data streams** on the client's **Overview** (optional): link the client's Google Analytics property or ClickUp list if its briefs should fill in numbers or tasks.
+3. **Data streams** on the client's **Overview** (optional): add the client's Google Analytics metrics or ClickUp list if its briefs should fill in numbers or tasks.
 
 Keep one client as your **smoke-test client**: the simplest setup, with your own address as its only contact. Use it to try new templates before you roll them out to your real clients.
 
@@ -94,8 +94,8 @@ This is internal team approval. For the workflow where your _client_ approves be
 
 If your briefs report numbers from Google Analytics or tasks from ClickUp, let SendBriefs fill them in:
 
-1. **Settings → Connected accounts**: click **Connect** on **Google Analytics** or **ClickUp** and sign in.
-2. On each client's **Overview**, add a **Data streams** entry for its GA4 property or ClickUp list.
+1. **Settings → Connected accounts**: click **Connect** on **Google Analytics** or **ClickUp** and sign in. For Google Analytics, pick the GA4 property there and click **Save**.
+2. On each client's **Overview**, add a **Data streams** entry for its Google Analytics metrics or ClickUp list.
 3. In the brief editor, **Sync** pulls the latest numbers into data fields, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief.
 
 [Connected accounts →](/settings/connected-accounts/)
