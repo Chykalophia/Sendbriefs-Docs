@@ -70,7 +70,7 @@ Open **[Due briefs](/app/due-briefs/)** in the sidebar. It lists every client wh
 
 For each brief:
 
-1. Click **Sync** at the top of the editor to pull the latest numbers from Google Analytics or ClickUp, if the client has them linked.
+1. Click **Sync** at the top of the editor to pull the latest numbers from Google Analytics or ClickUp, if the client has them linked. If you reconnected an account after the draft was made, Sync [keeps the numbers already in it](#a-connected-account-stops-working).
 2. Skim the numbers. Anything that looks wildly off (a 10× jump, a field showing "—")?
 3. If something looks wrong, check it in the source before you send. A data field with no value shows as "—" in the email.
 4. If something is genuinely interesting (a record high or low, a campaign that worked), add a line of commentary.
@@ -97,7 +97,7 @@ If a Google or ClickUp connection expires or its token is revoked, data fields f
 1. In **[Settings → Connected accounts](/settings/connected-accounts/)**, click **Disconnect**, then **Connect**, and sign in again. Disconnecting also removes every client's data streams from that account.
 2. For Google Analytics, pick the GA4 property and click **Save**.
 3. Add the data streams again on each client's **Overview**. If your clients have different properties, save the right one before you add each client's stream.
-4. Click **Sync** in each open brief's editor to pull the data again.
+4. In each open brief, click **Sync** to fill the fields that are still empty. A field that already has a number keeps the old one, even when Sync says the data is up to date. To replace it, or to fill a field that stays empty, open **Fields → Edit live values…** and type the number.
 
 A field still without a value shows as "—", and the send page warns you before it goes out.
 
