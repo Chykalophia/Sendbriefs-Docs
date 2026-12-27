@@ -94,8 +94,8 @@ This is internal team approval. For the workflow where your _client_ approves be
 
 If your briefs report numbers from Google Analytics or tasks from ClickUp, let SendBriefs fill them in. Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so you have to [reconnect it](/flows/monthly-reporting/#a-connected-account-stops-working). If your account isn't on that list, type the numbers into the brief by hand.
 
-1. **Settings → Connected accounts**: click **Connect** on **Google Analytics** or **ClickUp** and sign in.
-2. On each client's **Overview**, add a **Data streams** entry: choose the client's website from Google Analytics, or its ClickUp list.
+1. **Settings → Connected accounts**: an owner or manager clicks **Connect** on **Google Analytics** or **ClickUp** and signs in.
+2. On each client's **Overview**, add a **Data streams** entry: choose the client's website from Google Analytics, or its ClickUp list, and click **Connect**.
 3. In the brief editor, **Sync** pulls the latest numbers into data fields, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief. For ClickUp, use either a list on the client or the import, not both.
 
 [Connected accounts →](/settings/connected-accounts/)

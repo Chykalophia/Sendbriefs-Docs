@@ -69,12 +69,12 @@ Undo and redo sit above the brief. **Authors** chooses whether to **Hide**, **Sh
 Data fields (also called tokens) are placeholders that fill themselves in, such as `{client.name}`, `{period.label}` or `{ga.sessions|number}`. Type `{` in any text to add one, or open **Data tokens** for the full list.
 
 - Client, period and workspace fields always work.
-- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). Google Analytics fields cover the brief's reporting period, or the last 30 days if it has none. **Sync** brings in the latest numbers.
+- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). Google Analytics fields cover the brief's reporting period, or the last 30 days if it has none. **Sync** brings in the latest numbers, but only while the brief is a draft. If a reviewer asked for changes, choose **Move to draft** from **⋯ More actions** first.
 - In the editor, a live field shows its value on a green background, just as the client will read it. Client, period and workspace fields show their name until the brief is sent. Click a field to change how it looks. In a **Metric tile**, point at the tile and click **Block settings** instead.
-- A Google Analytics change says what it is compared with, such as "↑ 49% from October". A whole month, quarter or year is compared with the one before. A week or other set of dates is compared with as many days just before it ("29% from the 7 days before"). A period that isn't over is compared with the same days of the one before. When the numbers are small you see the count, such as "1 fewer than October". A rate shows what it was, such as "from 52% in October". In a sentence, write `{ga.sessions.mom|compared}`.
-- **Fields** lists every field in this brief, its value and where it comes from. **Edit live values…** lets you type a value for this brief. A typed value stays when you sync. To get the synced one back, clear the field, save, and click **Sync**.
+- A Google Analytics change says what it is compared with, such as "↑ 49% from October". A whole month, quarter or year is compared with the one before. A week or other set of dates is compared with as many days just before it ("29% from the 7 days before"). A period that isn't over is compared with the same days of the one before. When the numbers are small you see the count, such as "1 fewer than October". A rate shows what it was, such as "from 52% in October". To use a change in a sentence, click the field and choose **In words, with the period**.
+- **Fields** lists every field in this brief, where it comes from and, for live fields, its value. **Edit live values…** lets you type a value for this brief. A typed value stays when you click **Sync**. To get the synced one back, clear the field, save, and click **Sync**. **Pull from ClickUp…** does replace ClickUp numbers that you typed.
 
-A template can mark fields as required; a brief with an empty required field can't be sent. If a field has no value at send time, you're warned that it will show as "—".
+A template can mark fields as required; a brief with an empty required field and no fallback can't be sent. If a field has no value at send time, you're warned that it will show as "—".
 
 ## AI help
 
