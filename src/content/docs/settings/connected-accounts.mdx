@@ -9,10 +9,9 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 <aside class="sb-tldr">
   <p class="sb-tldr-label">TL;DR</p>
-  Connect <strong>Google Analytics</strong> or <strong>ClickUp</strong> here once for the workspace
-  and pick your Analytics property here too. Then add the figures or a ClickUp list to each client.
-  Briefs for that client can then fill data fields like <code>{'{ga.sessions|number}'}</code> and
-  import recent tasks.
+  Connect <strong>Google Analytics</strong> or <strong>ClickUp</strong> here once for the workspace.
+  Then choose each client's website or ClickUp list on that client's page. Briefs for that client
+  can then fill data fields like <code>{'{ga.sessions|number}'}</code> and import recent tasks.
 </aside>
 
 <Screenshot
@@ -34,8 +33,8 @@ Google Analytics connects only for accounts on Google's test list until Google a
 :::
 
 1. Click **Connect** and sign in to the service.
-2. For Google Analytics, pick the **GA4 property** here on the connected account and click **Save**. You can't pick it on the client's page: a data stream uses the property that is saved here when you add or edit it. If your clients have different properties, save the right one here first, then add that client's stream.
-3. Open the client's [Overview](/app/clients/#overview) and add a **data stream**: tick the Google Analytics metrics you want, or pick the client's ClickUp list. Streams are added per client, so one client's numbers never land in another's brief.
+2. Open the client's [Overview](/app/clients/#overview) and add a **data stream**: choose the client's **website** from Google Analytics, or the client's ClickUp list. The list holds every website that the connected Google account can read. If one is missing, ask the client to give that account access in Google Analytics.
+3. Click **Connect**. You can choose another website later on the same card. Each client has its own, so one client's numbers never land in another's brief.
 4. In the brief editor, use **Sync** to pull the latest data, or **Pull from ClickUp…** / **Import recent work from ClickUp…**. See [The brief editor](/app/brief-editor/#top-bar).
 
 :::caution[Bring ClickUp tasks in one way per client]

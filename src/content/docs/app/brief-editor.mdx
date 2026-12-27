@@ -70,6 +70,8 @@ Data fields (also called tokens) are placeholders that fill themselves in, such 
 
 - Client, period and workspace fields always work.
 - Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). After you reconnect an account, **Sync** fills only the empty fields of a brief you had already started: see [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working).
+- In the editor a filled field shows its value in green, just as the client will read it. Click it to change how it looks.
+- A Google Analytics change says what it is compared with, such as "↑ 49% from October". A whole month is compared with the whole month before, and a month that isn't over with the same days of the month before. When the numbers are small you see the count, such as "1 fewer than October". In a sentence, write `{ga.sessions.mom|compared}`.
 - **Fields** lists every field in this brief, its value and where it comes from. **Edit live values…** lets you override a value for this brief.
 
 A template can mark fields as required; a brief with an empty required field can't be sent. If a field has no value at send time, you're warned that it will show as "—".
