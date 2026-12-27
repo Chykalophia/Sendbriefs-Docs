@@ -24,12 +24,12 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 Each schedule shows its client, frequency, day and time, template, and its next and last run. Its status is **Active**, **Paused**, **Last run failed** or **No template**.
 
-| Button                 | What it does                                              |
-| ---------------------- | --------------------------------------------------------- |
-| **Run now**            | Makes this period's draft straight away.                  |
-| **Edit**               | Opens the schedule's own page.                            |
-| **Pause** / **Resume** | Stops or restarts the schedule. Existing briefs are kept. |
-| **Delete**             | Removes the schedule. Drafts it already made stay.        |
+| Button                 | What it does                                                          |
+| ---------------------- | --------------------------------------------------------------------- |
+| **Run now**            | Makes a draft straight away, for the period that the schedule covers. |
+| **Edit**               | Opens the schedule's own page.                                        |
+| **Pause** / **Resume** | Stops or restarts the schedule. Existing briefs are kept.             |
+| **Delete**             | Removes the schedule. Drafts it already made stay.                    |
 
 ## New schedule
 
@@ -43,9 +43,20 @@ Each schedule shows its client, frequency, day and time, template, and its next 
 | **Frequency**                         | **Daily**, **Weekly** or **Monthly**.                                                                                                                                                 |
 | **Day of week** / **Day of month**    | For weekly and monthly schedules.                                                                                                                                                     |
 | **Hour of day** and **Timezone**      | When the period's brief is due.                                                                                                                                                       |
+| **Each draft covers**                 | **The period that just ended** or **The period in progress**. See [Which period a draft covers](#which-period-a-draft-covers).                                                        |
 | **Auto-generate a draft each period** | Off (default): a draft is created when the first [update](/app/add-an-update/) for the client arrives in the period. On: a blank draft is created every period, even with no updates. |
 
 The first run is the next matching slot. Due schedules are checked every 5 minutes.
+
+### Which period a draft covers
+
+A monthly schedule that runs on the 1st can make a brief about the month that just ended, or about the one that begins that day. **Each draft covers** decides which, and the line below it names the dates of the next draft.
+
+- For a template with Google Analytics fields, a new schedule starts with **The period that just ended**, because a period that has just begun has almost no numbers yet.
+- For any other template, it starts with **The period in progress**.
+- Schedules made before this choice existed keep covering the period in progress. To change one, click **Edit**.
+
+A draft that starts with an [update](/app/add-an-update/) always covers the period in progress. If the brief for a period is already approved or sent, the next draft moves on to the period after it.
 
 ## A schedule's page
 
