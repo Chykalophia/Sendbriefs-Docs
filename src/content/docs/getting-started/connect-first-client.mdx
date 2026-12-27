@@ -74,16 +74,16 @@ See [Contacts](/app/contacts/) for everything else.
 
 ## Linking the client's data (optional)
 
-You don't need any data connected to write and send a brief: you can write it all in the editor. Connect data when you want briefs to fill in numbers or tasks for you. Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so it has to be [made again](/flows/monthly-reporting/#a-connected-account-stops-working).
+You don't need any data connected to write and send a brief: you can write it all in the editor. Connect data when you want briefs to fill in numbers or tasks for you. Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so you have to [reconnect it](/flows/monthly-reporting/#a-connected-account-stops-working).
 
-1. In **Settings → Connected accounts**, click **Connect** on **Google Analytics** or **ClickUp** and sign in. You do this once for the workspace. For Google Analytics, pick the GA4 property there and click **Save**. If your clients have different properties, save the right one there before you add each client's stream. **Slack** is marked **Coming soon**.
-2. On the client's **Overview**, use the **Data streams** card to add that client's Google Analytics metrics or ClickUp list. Data is linked per client, so one client's numbers never land in another's brief.
+1. In **Settings → Connected accounts**, click **Connect** on **Google Analytics** or **ClickUp** and sign in. You do this once for the workspace, as an owner or manager. **Slack** is marked **Coming soon**.
+2. On the client's **Overview**, use the **Data streams** card to choose that client's website from Google Analytics, or its ClickUp list, and click **Connect**. For a website, you can also [pick which action counts](/app/clients/#which-action-counts), such as orders. This too is for an owner or manager. Data is linked per client, so one client's numbers never land in another's brief.
 3. In the brief editor, **Sync** pulls the latest data into fields like `{ga.sessions|number}`, and **Import recent work from ClickUp…** turns recent tasks into lines of the brief. For ClickUp, use either a list on the client or the import, not both.
 
 <Screenshot
   src="/screenshots/app/client-overview.webp"
   dark="/screenshots/app/client-overview-dark.webp"
-  alt="A client's Overview: the client name with Active status, website, cadence and 'Client since' date; More and 'New brief' buttons. Cards for Needs attention, Recently sent, Data streams and Assets, and on the right Schedule (cadence, next run, Pause schedule) and Recipients."
+  alt="A client's Overview: the client name with Active status, website, cadence and 'Client since' date; More and New brief buttons. Cards for Needs attention, Recently sent, Data streams (Google Analytics 4 with the website 'lumencoffee.example - GA4', Active) and Assets, and on the right Schedule (cadence, next run, Pause schedule) and Recipients."
 />
 
 More in [Connected accounts](/settings/connected-accounts/).

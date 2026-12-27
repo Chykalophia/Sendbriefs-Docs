@@ -43,8 +43,8 @@ Block out **half a day** in early-to-mid December. The commentary work is the ti
 An annual review sits outside a client's regular schedule, so it's a **one-off brief**:
 
 - It doesn't start from a template. You start it blank, from a copy of an earlier brief, from pasted text, or from an outline SendBriefs suggests.
-- It has no reporting period unless you give it one. With **Describe it**, name the dates in your description ("covering July 2025 to June 2026" for a fiscal year) and it shows the period it read before you create the draft. Either way, put the year in the title, for example "Northwind — 2026 year in review".
-- Live data fields from Google Analytics or ClickUp aren't tied to the year. Type the year's numbers into **Metric tile**, **Stats grid**, **Comparison card** and **Chart** blocks yourself.
+- It has no reporting period unless you give it one. A copy of a brief that has one gets the next one: a copy of the 2025 review covers 2026. The editor shows those dates, and you can change them there while the brief is a draft. With **Describe it**, name the dates in your description ("covering July 2025 to June 2026" for a fiscal year) and it shows the period it read before you create the draft. Either way, put the year in the title, for example "Northwind — 2026 year in review".
+- Google Analytics fields cover the brief's reporting period. If that is the whole year, they show the year's numbers next to the year before. If the brief has no period, they show the last 30 days, so don't use them for the year. A ClickUp list covers the timeframe set on the client's data stream. Type everything else into **Metric tile**, **Stats grid**, **Comparison card** and **Chart** blocks yourself.
 
 ### For each client
 
@@ -52,7 +52,7 @@ An annual review sits outside a client's regular schedule, so it's a **one-off b
 2. Pick the client.
 3. Choose **Start a one-off brief**, then how to start it. See [New brief → One-off briefs](/app/new-brief/#one-off-briefs).
    - **Describe it**: write a sentence such as "Year-end review covering all of 2026: highlights, what didn't work, goals vs. actuals and next year's priorities" and SendBriefs proposes section headings for you to edit before the draft is made. If it's greyed out and marked **Not set up yet**, start from **Blank page** and add the sections from [Suggested structure](#suggested-structure) yourself.
-   - **Copy a past brief**: pick last year's review for this client, then rewrite the prose. The copy keeps its sections and blocks. The list only shows this client's own briefs.
+   - **Copy a past brief**: pick last year's review for this client, then rewrite the prose. The copy keeps its sections and blocks. If last year's review had dates, the copy covers the new year, and **Sync** fills its Google Analytics fields with the new year's numbers. Retype the numbers that you typed last year. The list only shows this client's own briefs.
    - **Blank page** or **Paste or import**: build it yourself, or paste a draft you wrote elsewhere.
 4. Give it a title with the year in it.
 5. **Write the sections.** Use the structure above, with a **Section** block for each part. Each section has **Draft with AI** if you want a first draft to edit.
@@ -63,6 +63,8 @@ Repeat for every client. If you have 20 clients, this is roughly 10-15 hours of 
 Next year, start each client's review with **Copy a past brief** so this year's structure carries over.
 
 ### Get a second reader
+
+If the review uses Google Analytics fields and you wrote it before the year was over, click **Sync** once more in the new year, before anyone reviews it. Sync works only while the brief is a draft. Numbers that you typed stay as they are, so check those yourself.
 
 Annual reviews are the worst place to ship a typo. Before sending, choose **Submit for review** from **⋯ More actions** in the editor so a teammate reads it, even if your workspace doesn't require approval. To require it for every brief, see [Approvals](/settings/approvals/).
 
@@ -124,7 +126,7 @@ The renewal CTA doesn't apply here. Replace it with a "thanks for the trust" not
 
 Annual reviews reference 12 months of data. A few things to check:
 
-- **Integration continuity.** If the GA4 connection broke or was reconnected mid-year, the source itself may have a gap. Spot-check the data; add a note in prose if there's an anomaly to explain.
+- **Gaps in the numbers.** If Google Analytics was added to the website, or stopped counting, partway through the year, the year's numbers have a gap. Add a note in prose to explain it. If your connection to SendBriefs ended during the year, that leaves no gap: after you reconnect, **Sync** reads the brief's whole period again.
 - **Year boundaries.** Use the calendar year in the client's time zone, or your fiscal year if you work on one, and say which in the brief.
 - **Thin history.** If you've only worked with this client for 6 months, you only have 2 quarters of data. Chart what you have and acknowledge it in prose ("our first half of the engagement").
 
