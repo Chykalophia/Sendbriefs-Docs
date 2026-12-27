@@ -70,7 +70,7 @@ Open **[Due briefs](/app/due-briefs/)** in the sidebar. It lists every client wh
 
 For each brief:
 
-1. Click **Sync** at the top of the editor to pull the latest numbers from Google Analytics or ClickUp, if the client has them linked. If you reconnected an account after the draft was made, Sync [keeps the numbers already in it](#a-connected-account-stops-working).
+1. Click **Sync** at the top of the editor to pull the latest numbers from Google Analytics or ClickUp, if the client has them linked. Sync replaces the numbers that came from there and leaves the ones you typed.
 2. Skim the numbers. Anything that looks wildly off (a 10× jump, a field showing "—")?
 3. If something looks wrong, check it in the source before you send. A data field with no value shows as "—" in the email.
 4. If something is genuinely interesting (a record high or low, a campaign that worked), add a line of commentary.
@@ -92,14 +92,12 @@ These are the conversations you want to be in. They're not formatting questions;
 
 ### A connected account stops working
 
-If a Google or ClickUp connection expires or its token is revoked, data fields from it stop filling in. For now, Google ends each connection after 7 days (see [Connected accounts](/settings/connected-accounts/#setting-it-up)).
+If a Google or ClickUp connection ends, data fields from it stop filling in, and a brief keeps the numbers it already has. Connected accounts and the client's page then say **Reconnect needed**, and the send page tells you the day the numbers were last read. For now, Google ends each connection after 7 days (see [Connected accounts](/settings/connected-accounts/#setting-it-up)).
 
-1. In **[Settings → Connected accounts](/settings/connected-accounts/)**, look at the buttons beside the account. If there is a **Reconnect** button, click it and sign in again, then go to step 4. Your clients' data streams are kept. Don't click **Disconnect**: it removes them.
-2. If **Disconnect** is the only button (the note **Reconnect Google** isn't a button), first open each client's **Overview** and note its data streams from that account, because disconnecting removes them all. Then click **Disconnect**, then **Connect**, and sign in again. For Google Analytics, pick the GA4 property and click **Save**.
-3. Add the data streams again on each client's **Overview**. If your clients have different properties, save the right one before you add each client's stream.
-4. In each open brief, click **Sync** to fill the fields that are still empty. A field that already has a number keeps the old one, even when Sync says the data is up to date. To replace it, or to fill a field that stays empty, open **Fields → Edit live values…** and type the number.
+1. In **[Settings → Connected accounts](/settings/connected-accounts/)**, an owner or manager clicks **Reconnect** and signs in again with the same Google or ClickUp account. Your clients' data streams are kept. Don't click **Disconnect**: it removes them for every client, and connecting again doesn't bring them back.
+2. In each open draft, click **Sync** to fill in the latest numbers. A number that you typed stays. To get the source's number back, open **Fields → Edit live values…**, clear the field, save, and click **Sync**.
 
-A field still without a value shows as "—", and the send page warns you before it goes out.
+A field still without a value shows as "—" in the email, and the send page warns you before it goes out.
 
 ### A schedule run fails
 

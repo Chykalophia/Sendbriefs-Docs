@@ -32,7 +32,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 | **Fields**         | Opens the panel of [data fields](#data-fields) in this brief.                                                                                                 |
 | **Sync**           | Pulls the latest data from connected sources. The arrow offers **Sync all configured data**, **Pull from ClickUp…** and **Import recent work from ClickUp…**. |
 | **Preview**        | **View email** or **View portal**, each on its own page.                                                                                                      |
-| **⋯ More actions** | **Unapprove** (approved briefs), **Resend…** (sent briefs), **Save as template** and **Delete**.                                                              |
+| **⋯ More actions** | **Unapprove** (approved briefs), **Move to draft** (changes requested), **Resend…** (sent briefs), **Save as template** and **Delete**.                       |
 | Status button      | Shows where the brief stands (**Draft**, **In review**, **Changes requested**, **Ready to send**). Click it for the readiness checklist.                      |
 | Next step          | The one main action for you right now.                                                                                                                        |
 
@@ -63,16 +63,20 @@ Undo and redo sit above the brief. **Authors** chooses whether to **Hide**, **Sh
 <Screenshot
   src="/screenshots/app/brief-editor-fields.webp"
   dark="/screenshots/app/brief-editor-fields-dark.webp"
-  alt="The Fields panel on the right listing each smart field in the brief with its value and source."
+  alt="A draft brief in the editor with the Fields panel open on the right. The panel lists each Google Analytics field with its value, such as Website visits 92410, and has Edit live values at the bottom. In the brief, the same numbers have a green background, with changes such as '8% from August'."
 />
 
 Data fields (also called tokens) are placeholders that fill themselves in, such as `{client.name}`, `{period.label}` or `{ga.sessions|number}`. Type `{` in any text to add one, or open **Data tokens** for the full list.
 
 - Client, period and workspace fields always work.
-- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). After you reconnect an account, **Sync** fills only the empty fields of a brief you had already started: see [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working).
-- **Fields** lists every field in this brief, its value and where it comes from. **Edit live values…** lets you override a value for this brief.
+- Live fields from Google Analytics or ClickUp work once the client has that source connected as a [data stream](/app/clients/#overview). Google Analytics fields cover the brief's reporting period, or the last 30 days if it has none. **Sync** brings in the latest numbers, but only while the brief is a draft. If a reviewer asked for changes, choose **Move to draft** from **⋯ More actions** first.
+- In the editor, a live field shows its value on a green background, just as the client will read it. Client, period and workspace fields show their name until the brief is sent. Click a field to change how it looks. In a **Metric tile**, point at the tile and click **Block settings** instead.
+- A Google Analytics change says what it is compared with, such as "↑ 49% from October". A whole month, quarter or year is compared with the one before. A week or other set of dates is compared with as many days just before it ("29% from the 7 days before"). A period that isn't over is compared with the same days of the one before. When the numbers are small you see the count, such as "1 fewer than October". A rate shows what it was, such as "from 52% in October". To use a change in a sentence, click the field and choose **In words, with the period**.
+- **Fields** lists every field in this brief, where it comes from and, for live fields, its value. **Edit live values…** lets you type a value for this brief. A typed value stays when you click **Sync**. To get the synced one back, clear the field, save, and click **Sync**. **Pull from ClickUp…** does replace ClickUp numbers that you typed.
 
-A template can mark fields as required; a brief with an empty required field can't be sent. If a field has no value at send time, you're warned that it will show as "—".
+In a brief from a [template that fills itself](/settings/templates/#templates-that-fill-themselves), your client gets only the parts that have something in them. An empty tile, an empty list item, or a sentence about visits when there were none is left out. The editor shows **Not in the brief** in that place and says why. A brief with nothing but headings can't be sent.
+
+A template can mark fields as required; a brief with an empty required field and no fallback can't be sent. If a field has no value at send time, you're warned that it will show as "—".
 
 ## AI help
 
