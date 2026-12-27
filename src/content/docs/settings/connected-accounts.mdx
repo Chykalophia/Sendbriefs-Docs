@@ -17,7 +17,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 <Screenshot
   src="/screenshots/app/settings-integrations.webp"
   dark="/screenshots/app/settings-integrations-dark.webp"
-  alt="Settings, Connected accounts: Google Analytics with a Connect button, Slack marked Coming soon, ClickUp with a Connect button, and an empty 'No integrations connected' area."
+  alt="Settings, Connected accounts: Google Analytics marked Connected, with the account's address and the buttons Reconnect and Disconnect; Slack marked Coming soon; ClickUp with a Connect button."
 />
 
 | Service              | What it does                                                                                                |
@@ -29,7 +29,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 ## Setting it up
 
 :::caution[Google Analytics is limited for now]
-Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days, so it has to be made again. See [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working). If your account isn't on that list, type the numbers into the brief by hand.
+Google Analytics connects only for accounts on Google's test list until Google approves the app. Until then, Google also ends each connection after 7 days. When it does, click **Reconnect** here and sign in again. Don't click **Disconnect**: it removes every client's data streams. See [A connected account stops working](/flows/monthly-reporting/#a-connected-account-stops-working). If your account isn't on that list, type the numbers into the brief by hand.
 :::
 
 1. Click **Connect** and sign in to the service.
